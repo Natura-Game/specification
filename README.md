@@ -101,6 +101,8 @@ The initial technical foundations are:
 - **Simulation:** modular ecological systems, with data-driven species definitions
 - **Visual assets:** 3D models, animations, and procedural or instanced vegetation
 
+Visual identity: A colorful, stylized voxel world where forests, animals, rivers and ecosystems come to life. Inspired by voxel animal design, the game combines the charm and readability of miniature worlds with the complexity of an evolving ecological simulation.
+
 A key architectural principle is the separation between the simulation and its visual representation. The ecosystem should be able to evolve independently of the objects currently displayed on screen.
 
 This makes it possible to simulate large populations and complex ecological interactions without requiring a separate GameObject for every living organism.
