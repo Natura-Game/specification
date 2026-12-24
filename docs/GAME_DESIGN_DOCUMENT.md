@@ -1,869 +1,1566 @@
-Je trouve l'idée particulièrement intéressante, parce qu'elle inverse assez radicalement la philosophie d'un jeu comme *Age of Empires*. Dans AoE, le joueur contrôle une civilisation qui exploite son environnement pour se développer, et la nature constitue essentiellement un stock de ressources, parfois un obstacle. Dans ton idée, **la nature devient le joueur, et la civilisation devient une force avec laquelle il faut composer.**
+# NATURA
+## Game Design Document — Spécification générale du jeu
 
-Il y a là un vrai potentiel ludique, mais aussi une possibilité de créer un jeu de stratégie assez original : ni un jeu de guerre, ni un simple jeu de gestion écologique, mais un jeu de **stratégie écosystémique**, dans lequel on développe, équilibre, diversifie et adapte un environnement vivant face aux transformations d'une civilisation.
+**Version : 1.0 — Document fondateur**
 
-Je développerais l'idée autour de quelques principes.
+*Un jeu de stratégie et de simulation écologique en temps réel.*
 
-# **1. Le concept : jouer la nature, pas contre l'humanité**
+> Vous ne construisez pas une civilisation. Vous faites vivre un monde.
+>
+> Vous êtes la Nature. Vous disposez du pouvoir de faire émerger des espèces, de transformer les paysages, d'influencer les populations animales et végétales, de façonner les interactions écologiques et d'accompagner l'évolution d'une civilisation humaine.
+>
+> Votre objectif n'est pas de conquérir le monde, mais de construire un écosystème vivant, diversifié, résilient et capable de se développer de manière autonome.
 
-[Plentiful Arrives on Steam Early Access as a Hex-Based God Game | SmartCDKeys](https://images.openai.com/static-rsc-4/5FiumN2UCF979MDjA78cd8BY4uDdHpGdyYP_uwbNtgXZVTS0X3YHk6AAyo0ATSdu7J74IcKhGdnQ-d9QQl0XdusouhRjAYTyQ4cdm3nHLLN63MBKZpxLD1JJSSIKuhDD4Xw1TwJJETenY_F_wdLtpoXGClm4hRSLdg98N_nImMw?purpose=inline)
+---
 
-[smartcdkeys.com](https://smartcdkeys.com/en/blog/plentiful-arrives-on-steam-early-access-as-a-hex-based-god-game?utm_source=chatgpt.com)
+# 1. VISION ET IDENTITÉ DU JEU
 
-# **NATURA**
+## 1.1. Concept général
 
-An ecosystem strategy game
+NATURA est un jeu de stratégie en temps réel (RTS), inspiré notamment d'Age of Empires I et II, mais qui inverse leur philosophie fondamentale.
 
-*Vous ne construisez pas une civilisation. Vous faites vivre un monde.*
+Dans les RTS traditionnels, le joueur incarne une civilisation. Il développe son économie, collecte des ressources, construit des bâtiments, entraîne des unités et cherche à dominer ses adversaires.
 
-Le plateau de jeu serait un territoire composé de cases hexagonales, comme dans beaucoup de jeux de stratégie.
+Dans NATURA, le joueur incarne la Nature.
 
-Une civilisation apparaît quelque part sur le territoire. Elle commence modestement : quelques habitations, des champs, des chemins, des animaux domestiques.
+Il dispose d'un territoire constitué de différents environnements naturels : forêts, prairies, rivières, lacs, montagnes, zones humides, littoraux, etc.
 
-Mais le joueur incarne la nature.
+Une civilisation humaine évolue simultanément sur ce territoire. Elle construit des villages, développe l'agriculture, exploite les ressources, construit des infrastructures et transforme progressivement son environnement.
 
-Il peut :
+Le joueur Nature ne dirige pas directement cette civilisation. Il doit composer avec son évolution, influencer ses conditions de développement et favoriser l'émergence d'une coexistence durable.
 
-- Faire pousser des forêts, des prairies et des haies.
-- Introduire ou favoriser certaines espèces animales et végétales.
+Le gameplay repose sur cinq dimensions complémentaires :
+
+1. La gestion des ressources naturelles.
+2. Le développement et la diversification des espèces.
+3. La maîtrise progressive des organismes vivants.
+4. La gestion des interactions et des équilibres écologiques.
+5. L'adaptation aux perturbations naturelles et aux transformations humaines.
+
+## 1.2. Les principes fondateurs
+
+Le jeu repose sur les principes suivants.
+
+**La Nature est le joueur.** Les plantes, les animaux, les micro-organismes, les sols, l'eau et le climat constituent les éléments centraux du gameplay.
+
+**La diversité est une force.** La richesse d'un écosystème ne se mesure pas simplement au nombre d'individus, mais à la diversité des espèces, des fonctions écologiques et des interactions.
+
+**Le contrôle est progressif.** Le joueur commence par influencer les organismes les plus simples et développe progressivement sa capacité à agir sur des populations et des dynamiques écologiques complexes.
+
+**L'écosystème doit pouvoir devenir autonome.** Le joueur ne doit pas être obligé d'intervenir constamment. Un environnement bien construit doit pouvoir s'autoréguler partiellement.
+
+**La civilisation n'est pas nécessairement l'ennemie.** Elle peut dégrader les écosystèmes, mais également apprendre, s'adapter et développer des activités compatibles avec la biodiversité.
+
+**Le jeu récompense la construction plutôt que la destruction.** La satisfaction du joueur provient de la création d'un monde vivant, de la découverte de synergies et de l'observation de son évolution.
+
+## 1.3. Genre et expérience recherchée
+
+- Genre : stratégie en temps réel, gestion de ressources, simulation écologique.
+- Vue : isométrique ou perspective 3D avec caméra oblique.
+- Plateau : territoire découpé en cases ou cellules spatiales.
+- Temps : temps réel avec possibilité de pause et d'accélération.
+- Mode principal : campagne et scénarios.
+- Mode complémentaire : bac à sable.
+- Plateforme initiale envisagée : PC.
+- Moteur recommandé : Unity.
+
+Le jeu doit être accessible sans connaissances préalables en écologie, tout en proposant une profondeur stratégique importante.
+
+---
+
+# 2. UNIVERS ET ENVIRONNEMENT
+
+## 2.1. Le territoire
+
+Chaque partie se déroule sur une carte représentant un territoire naturel.
+
+La carte est composée de cellules hexagonales ou carrées. Chaque cellule possède des caractéristiques environnementales :
+
+- Type de sol.
+- Altitude.
+- Humidité.
+- Température.
+- Ensoleillement.
+- Disponibilité en eau.
+- Fertilité.
+- Type d'habitat.
+- Couverture végétale.
+- Pression humaine.
+
+Les cellules ne sont pas indépendantes : l'eau, les espèces, les nutriments et les perturbations peuvent circuler entre elles.
+
+Le territoire doit être visuellement riche, mais suffisamment lisible pour permettre une gestion stratégique.
+
+## 2.2. Les principaux biomes
+
+Les environnements disponibles comprennent notamment :
+
+| Biome | Caractéristiques |
+|---|---|
+| Forêt tempérée | Arbres caducs, sous-bois, champignons, mammifères |
+| Forêt boréale | Conifères, mousses, grands mammifères |
+| Prairie | Graminées, fleurs, herbivores, pollinisateurs |
+| Savane | Herbes, arbres dispersés, grands troupeaux |
+| Zone humide | Marais, roseaux, amphibiens, oiseaux |
+| Milieu aquatique | Rivières, lacs, poissons, plantes aquatiques |
+| Milieu méditerranéen | Garrigue, sécheresse, végétation adaptée au feu |
+| Montagne | Étagement climatique, espèces spécialisées |
+| Littoral | Dunes, marais salants, oiseaux migrateurs |
+
+Chaque biome possède ses contraintes, ses espèces caractéristiques et ses dynamiques écologiques.
+
+Les biomes peuvent également se rencontrer et former des zones de transition particulièrement intéressantes pour la biodiversité.
+
+## 2.3. Le temps et les saisons
+
+Le monde évolue au fil des saisons.
+
+Les saisons influencent :
+
+- La croissance végétale.
+- Les périodes de floraison.
+- La reproduction animale.
+- Les migrations.
+- Les disponibilités en eau.
+- Les températures.
+- Les risques d'incendie.
+- Les ressources alimentaires.
+
+Le cycle saisonnier constitue une mécanique importante du gameplay.
+
+Le joueur doit anticiper les changements plutôt que simplement réagir aux événements.
+
+---
+
+# 3. LE JOUEUR : INCARNER LA NATURE
+
+## 3.1. Trois niveaux de maîtrise
+
+La progression du joueur repose sur trois niveaux de pouvoir qui restent disponibles tout au long de la partie.
+
+**Niveau A — Créer les conditions**
+
+Le joueur transforme les habitats et les conditions environnementales afin de favoriser l'apparition et le développement des espèces.
+
+Exemples :
+- Créer une mare.
+- Favoriser une prairie fleurie.
+- Développer une forêt.
+- Améliorer la fertilité du sol.
+- Favoriser la présence de zones humides.
+
+**Niveau B — Influencer les populations**
+
+Le joueur agit sur les organismes et leurs populations.
+
+Exemples :
+- Favoriser la reproduction.
+- Attirer des animaux.
+- Encourager la dispersion.
+- Réguler une population.
+- Favoriser les interactions entre espèces.
+
+**Niveau C — Coordonner les dynamiques écologiques**
+
+Le joueur peut agir sur des populations entières et des phénomènes à grande échelle.
+
+Exemples :
+- Guider un troupeau de bisons.
+- Favoriser une migration saisonnière.
+- Déplacer une population vers un habitat adapté.
+- Favoriser la dispersion d'une espèce.
+- Influencer les équilibres entre prédateurs et herbivores.
+
+Ces niveaux ne remplacent pas les précédents : ils enrichissent les possibilités d'action.
+
+## 3.2. Le contrôle n'est pas une commande absolue
+
+Une espèce conserve ses besoins biologiques et ses comportements.
+
+Le joueur peut influencer les déplacements d'un troupeau, mais ne peut pas lui imposer de traverser une zone dépourvue de nourriture ou d'eau.
+
+Il peut favoriser la reproduction d'une espèce, mais celle-ci reste soumise à la qualité de son habitat et à ses ressources.
+
+Cette règle est fondamentale : le joueur contrôle progressivement la Nature, mais ne peut jamais totalement s'affranchir de ses lois.
+
+---
+
+# 4. LES RESSOURCES
+
+Le joueur dispose de cinq ressources principales.
+
+## 4.1. Énergie vitale
+
+Ressource nécessaire à l'apparition et au développement des organismes.
+
+Utilisations :
+- Favoriser la croissance végétale.
+- Introduire certaines espèces.
+- Accélérer la régénération d'un habitat.
+- Favoriser la reproduction.
+
+## 4.2. Eau
+
+Ressource fondamentale pour le fonctionnement des écosystèmes.
+
+Utilisations :
+- Créer des mares.
 - Développer des zones humides.
-- Faire circuler l'eau, modifier les sols, influencer les vents.
-- Favoriser les pollinisateurs, les prédateurs et les décomposeurs.
-- Influencer le climat local.
-- Favoriser certaines interactions entre espèces.
-- Accompagner ou freiner l'expansion de la civilisation.
+- Favoriser certaines espèces.
+- Maintenir les habitats aquatiques.
+- Influencer l'humidité des sols.
 
-L'objectif n'est pas nécessairement d'empêcher l'humanité de se développer. Au contraire, ce serait trop simple et finalement assez peu intéressant.
+## 4.3. Fertilité
 
-**L'objectif serait de faire émerger un écosystème vivant, diversifié, résilient et capable de coexister avec une civilisation en évolution.**
+Représente la capacité du sol à soutenir la production biologique.
 
-Cela donne une relation beaucoup plus intéressante : la civilisation peut être une menace, mais aussi une opportunité.
+Elle dépend notamment :
+- De la matière organique.
+- De la décomposition.
+- Des micro-organismes.
+- Des champignons.
+- Des cycles nutritifs.
+- De l'érosion.
 
-# **2. Les actions possibles du joueur**
+## 4.4. Influence naturelle
+
+Ressource permettant d'agir directement sur les phénomènes environnementaux.
 
-Je distinguerais cinq grandes familles d'actions.
+Utilisations :
+- Influencer les précipitations.
+- Orienter les vents.
+- Favoriser la dispersion des graines.
+- Influencer les migrations.
+- Déclencher certains phénomènes naturels.
 
-## **A. Faire émerger et développer la biodiversité**
+L'influence naturelle ne doit pas permettre de modifier arbitrairement la météo : elle agit sur des tendances ou des probabilités, dans les limites du système climatique du jeu.
 
-[Role of Understory Vegetation – Three Peaks Maple Syrup](https://images.openai.com/static-rsc-4/qwJcjIKn203YDJHAh97ZYGoO3-rMcbBW-ywcaJVfAvcTUrEK6P5EhWkkm8CaUZnIZE09lm853fNIqt5HyCI5oyby-QvGk5vbk2GFAoLHORUf88fDYCkE3Gyz2s3cADElYHqBK9ZPUaD1m_3dLb2sSxk7y_90LBTTV70Ouvm91Xc?purpose=inline)
+## 4.5. Connaissance écologique
 
-[15 Wildflower Garden Ideas for a Colorful Oasis](https://images.openai.com/static-rsc-4/qyFKa6CVLg6RPeWX7KSCDCTKXC80CGvmLyIquE_v-Lt-keXQQTat-AGyHJkWmqRcYSFUEwmNUhskKBa9eDjpAOjGg2i_RCLW2OdeSc7-wCb-5zpZXS40z3pfNB3TpnxG8AFiHIvcZLCcHBWW1Cqu0nBaoFZDCEycqs5ZESn4oTs?purpose=inline)
+Ressource de progression permettant de débloquer de nouvelles capacités.
 
-[Animal Art: Interactions and Ecology :: Behance](https://images.openai.com/static-rsc-4/-dHuIWg4wlzeh5fz30FFYl9bcC56yBLlfxZ6PKRjnRScHw6nwZ9dPtcTH0njT3LRY0WJgotNygnHNhbSr9B0PNMaKr49jc2xHziIvlQdes72kLnz_1UAz8qeDhxh64s1egW7VuXxf5XtvnUTeEcI_PykzkQlLNNPxeYSE5TlwRI?purpose=inline)
+Elle est obtenue en :
+- Découvrant de nouvelles espèces.
+- Créant des associations écologiques.
+- Atteignant des objectifs de biodiversité.
+- Observant des interactions.
+- Restaurer des habitats dégradés.
+- Réussissant des défis écologiques.
 
-[„TrenkTuras“ kviečia pasitikti vasarą žygiuojant miške](https://images.openai.com/static-rsc-4/dLunSE0PDjkx9tV41aAydNir-1ZQhgkIQ0rUBN_ryE4ekc82BVfP7MJbPY_YqjplRKr5KMD0an6iQk5LspgzhKMBwGWNO18cGjq9tQmATLICKD1f3JDTzj8BWjy-CnHsy5aiepPUxV4qz05D2LDudYppPX0XxBaEKu_iM1Pa6Pw?purpose=inline)
+La connaissance écologique est principalement une ressource de progression, et non une ressource à dépenser pour chaque action.
 
-13
+## 4.6. La résilience : un indicateur global
 
-C'est probablement le cœur du jeu.
+La résilience n'est pas une ressource consommable.
 
-Le joueur dispose d'un catalogue d'espèces, organisées par catégories :
+Elle mesure la capacité de l'écosystème à :
+- Résister aux perturbations.
+- Se régénérer.
+- Maintenir ses fonctions.
+- Éviter les effondrements de populations.
+- Conserver sa biodiversité.
 
-| Catégorie  | Exemples                        |
-| ---------- | ------------------------------- |
-| Arbres     | Chêne, hêtre, bouleau, saule    |
-| Plantes    | Graminées, fleurs, fougères     |
-| Animaux    | Cerfs, renards, lapins, oiseaux |
-| Insectes   | Abeilles, papillons, scarabées  |
-| Organismes | Champignons, bactéries, lichens |
-| Milieux    | Forêts, prairies, mares, marais |
+Elle dépend de plusieurs facteurs : diversité des espèces, diversité fonctionnelle, connectivité, qualité des sols et équilibre des interactions.
 
-Chaque espèce possède des caractéristiques :
+---
 
-- Besoins en eau.
-- Besoins en lumière.
-- Tolérance à la température.
-- Vitesse de reproduction.
-- Besoins nutritionnels.
-- Prédateurs.
-- Compétition avec d'autres espèces.
-- Rôle dans l'écosystème.
+# 5. LE CATALOGUE DES ESPÈCES
 
-Le joueur ne pourrait pas simplement placer n'importe quelle espèce n'importe où. Il devrait respecter les conditions écologiques.
+Le catalogue des espèces constitue l'un des éléments centraux du jeu.
 
-Par exemple, planter des chênes sur un sol très humide serait possible, mais peu efficace. Installer une mare pourrait favoriser les amphibiens, les insectes et certains oiseaux.
+Chaque espèce doit être représentée par un objet de jeu disposant de caractéristiques biologiques, écologiques et comportementales.
 
-Cela crée une vraie réflexion stratégique.
+## 5.1. Catégories
 
-## **B. Agir sur les éléments naturels**
+Le catalogue comprend :
 
-[Cómo los ríos “deciden” su forma: el equilibrio secreto entre erosión y sedimentación](https://images.openai.com/static-rsc-4/y4Lnblp7FHXX35w2UtPdInj2Ix71AKS033FNbPKZn_rC_cCKO6Yu_35IdjZdkc5moL8vTaquFRfNN4ttrrpOZfYifz4CCtBjGIykINILoYpnHVfFBrwmKap2aypdQQzH9G7YtIHpn6kPKtwgf85ryKSWSbr5dsSWpPqT3RFDoPg?purpose=inline)
+**Végétaux**
+- Arbres.
+- Arbustes.
+- Plantes herbacées.
+- Graminées.
+- Fleurs sauvages.
+- Plantes aquatiques.
 
-[Red Tussock (Chionochloa rubra) grass at Red Tussock Conservation Area near Mossburn with dramatic sky. Grass is moving in the wind. Mossburn, Southland, South Island, New Zealand, Australasia, Oceania.](https://images.openai.com/static-rsc-4/kgbJAfQbximDwpOn2e29vNh0TD2SzltIn5pzpIuI-un4PMU6aPZJDTDvK67LxHQgbdxSIbOk6uGJNe6WPVzK_9zZkzf9qpVrM-LcUmguOmAWD-0CoJSKZYD9_qB_V9dEjXbWInI8rAqXB43o6tpnlWw4P907G7YMN4tyfiv_0D-j5RMctJOavL3RwSyul4Ft?purpose=inline)
+**Animaux**
+- Mammifères.
+- Oiseaux.
+- Reptiles.
+- Amphibiens.
+- Poissons.
 
-[Countries You Should Avoid Visiting in July And Why](https://images.openai.com/static-rsc-4/erif43KqPLJkwyfqtCjKGXsg1CXjJL6Pe11I03--E5zKyvUOzx2WmicGA0KDUDZ0Z3aBRYsqrDJrJS0bBxS1CXjB4wIwug1CbRqcT7kIOC32PajRB9_7mPvvuOQKjEu_IXYH8sYtyyUswgeIFN1Ufn_KdZy9wYMqwslaaeVtRJo?purpose=inline)
+**Invertébrés**
+- Insectes pollinisateurs.
+- Insectes prédateurs.
+- Décomposeurs.
+- Autres invertébrés.
 
-12
+**Organismes du sol**
+- Champignons.
+- Bactéries.
+- Micro-organismes.
+- Vers de terre.
 
-C'est ce qui pourrait rendre le jeu vraiment original par rapport aux jeux de gestion classiques.
+Les organismes du sol ne sont pas nécessairement représentés individuellement sur la carte. Ils peuvent être modélisés sous forme de populations ou de composantes environnementales.
 
-Le joueur pourrait contrôler certains phénomènes naturels :
+## 5.2. Caractéristiques d'une espèce
 
-| Élément | Actions possibles                                                   | Effets                                  |
-| ------- | ------------------------------------------------------------------- | --------------------------------------- |
-| Eau     | Faire déborder une rivière, créer une mare, modifier un cours d'eau | Humidité, biodiversité, fertilité       |
-| Vent    | Orienter les vents, favoriser la dispersion des graines             | Pollinisation, dispersion, dessèchement |
-| Soleil  | Favoriser l'ensoleillement ou l'ombre                               | Croissance, température                 |
-| Pluie   | Déclencher des précipitations locales                               | Ressources en eau, croissance           |
-| Sol     | Favoriser l'humus, l'érosion, la régénération                       | Fertilité, stabilité                    |
-| Saisons | Influencer les cycles naturels                                      | Migration, reproduction, dormance       |
+Chaque espèce dispose d'une fiche descriptive contenant :
 
-Je ferais cependant attention à ne pas donner au joueur un contrôle absolu sur ces phénomènes.
+| Propriété | Description |
+|---|---|
+| Nom | Nom commun et nom scientifique |
+| Catégorie | Végétal, mammifère, insecte, etc. |
+| Habitat | Milieux préférentiels |
+| Température | Plage de tolérance |
+| Humidité | Besoins hydriques |
+| Nourriture | Ressources nécessaires |
+| Reproduction | Mode et rythme |
+| Croissance | Vitesse de développement |
+| Mobilité | Capacité de déplacement |
+| Longévité | Durée de vie |
+| Prédateurs | Espèces pouvant la consommer |
+| Proies | Espèces qu'elle consomme |
+| Interactions | Pollinisation, symbiose, compétition, etc. |
+| Fonctions | Rôle écologique |
+| Sensibilité | Maladies et perturbations |
 
-Il faudrait plutôt parler de **pouvoirs d'influence**. Le joueur dépense une ressource pour provoquer une tendance, mais les conséquences dépendent du milieu.
+Les caractéristiques doivent être définies de manière simplifiée, cohérente et configurable.
 
-Par exemple, provoquer une pluie sur une forêt sèche peut être bénéfique, alors que sur un terrain déjà saturé, cela peut provoquer une inondation.
+Il n'est pas nécessaire de reproduire intégralement la biologie réelle : le modèle doit avant tout être suffisamment crédible pour soutenir les mécaniques de jeu.
 
-## **C. Développer les interactions entre espèces**
+## 5.3. Les populations
 
-C'est probablement la mécanique qui pourrait apporter le plus de profondeur.
+Pour éviter de devoir simuler individuellement des milliers d'organismes, le jeu utilise une représentation hybride.
 
-Les espèces ne seraient pas simplement des unités indépendantes. Elles formeraient un réseau d'interactions.
+- Les grands animaux sont représentés individuellement ou en petits groupes visibles.
+- Les insectes peuvent être représentés par des essaims ou des populations.
+- Les végétaux sont représentés individuellement lorsqu'ils sont visuellement importants.
+- Les petites plantes peuvent être regroupées en populations par cellule.
+- Les organismes microscopiques sont représentés par des indicateurs de sol.
 
-Quelques exemples :
+Cette architecture permet de conserver un monde visuellement vivant sans rendre la simulation trop coûteuse.
 
-- Les abeilles pollinisent les fleurs.
-- Les renards régulent les populations de lapins.
-- Les champignons contribuent à la fertilité des sols.
-- Les arbres fournissent des habitats aux oiseaux.
-- Les oiseaux dispersent certaines graines.
-- Les vers de terre améliorent la structure des sols.
-- Les amphibiens contribuent à réguler certaines populations d'insectes.
+---
 
-Le joueur pourrait ainsi construire des chaînes écologiques.
+# 6. LA PROGRESSION ET L'ARBRE DE CONNAISSANCES
 
-[How to Make a Food Web Diagram: Step-by-Step Guide with Examples | SciDraw AI - AI Scientific Illustration & Data Visualization](https://images.openai.com/static-rsc-4/PzI3RtA0ENfqNIX5ywRUjVaFUZnZC_ypMW6jOPL1xNelJ4A8u3UEhvUhxMC-fr5BfhUZp_XocpoOQu0z-db2aAtEJZMP6P26ZFsj4kuuBk8nm-GiB1qA0OGZaKkAWm27MFzJHkiTK-1nUNweA5pZY2oOjZT4H_WDdLaU8KZ1TyA?purpose=inline)
+## 6.1. Principe général
 
-[sci-draw.com](https://sci-draw.com/blog/how-to-make-a-food-web-diagram?utm_source=chatgpt.com)
+La progression est conditionnée par les découvertes et la construction de l'écosystème.
 
-Une forêt composée uniquement de chênes pourrait sembler intéressante à court terme, mais serait fragile.
+Le joueur ne débloque pas une nouvelle capacité uniquement en accumulant des points : il doit avoir créé les conditions écologiques qui la rendent possible.
 
-Une forêt composée de plusieurs essences, avec différentes strates végétales, des champignons, des insectes, des oiseaux et des prédateurs serait beaucoup plus résiliente.
+## 6.2. Les cinq stades de maîtrise
 
-Et c'est là que le jeu pourrait devenir addictif : on cherche progressivement à construire des écosystèmes complexes, à observer leurs interactions et à découvrir de nouvelles synergies.
+**Stade 1 — L'émergence**
 
-## **D. Gérer les perturbations naturelles**
-
-Tu évoques très justement les maladies et les incendies. Je pense qu'ils doivent être au centre du gameplay.
-
-Il faudrait que les écosystèmes soient dynamiques et que leurs déséquilibres aient des conséquences.
-
-Quelques exemples :
-
-| Problème               | Cause possible                                    | Conséquence                          |
-| ---------------------- | ------------------------------------------------- | ------------------------------------ |
-| Incendie               | Sécheresse, accumulation de biomasse, monoculture | Destruction d'habitats               |
-| Maladie végétale       | Faible diversité génétique, forte densité         | Dépérissement d'une forêt            |
-| Invasion biologique    | Absence de prédateurs, milieu favorable           | Compétition avec les espèces locales |
-| Érosion                | Disparition du couvert végétal                    | Perte de fertilité                   |
-| Prolifération d'algues | Excès de nutriments                               | Dégradation de l'eau                 |
-| Surpopulation animale  | Absence de prédateurs, ressources limitées        | Surpâturage                          |
-| Sécheresse             | Manque de précipitations                          | Stress hydrique                      |
-| Fragmentation          | Urbanisation, routes                              | Isolement des populations            |
-
-L'intérêt est que ces phénomènes ne doivent pas être uniquement des événements aléatoires.
-
-Ils doivent être en partie prévisibles, et le joueur doit pouvoir les anticiper.
-
-Par exemple, une monoculture forestière présente un risque élevé de propagation d'une maladie. Mais si le joueur introduit plusieurs essences, la maladie peut se propager moins facilement.
-
-Attention toutefois : la diversité ne supprime pas systématiquement les maladies ou les incendies. Elle peut en réduire certains risques, mais les mécanismes doivent rester écologiquement crédibles.
-
-## **E. Interagir avec la civilisation**
-
-[MainPage_Banished - Shining Rock Software](https://images.openai.com/static-rsc-4/-tS4ThpAPXB_u_6MHvvFBcSbOmzk-z4KAHrL-nNv4mCdGniJQC0jjFI5foLTSAEiTXst9J5n7sDKjSUUzZfGaIvYK_tJu7pS0szX3cGhb4R6gFZP5B9sne5NChkhfM-lL5RgqHCqNg3mxO0I7Qaz2BFeEyWV2Ca0Vc1NTPyYEMA?purpose=inline)
-
-[shiningrocksoftware.com](https://shiningrocksoftware.com/mainpage_banished/?utm_source=chatgpt.com)
-
-C'est une dimension essentielle.
-
-La civilisation serait une entité autonome qui évolue selon ses propres besoins.
-
-Elle construit :
-
-- Des villages.
-- Des routes.
-- Des champs.
-- Des exploitations forestières.
-- Des moulins.
-- Des barrages.
-- Des villes.
-- Des infrastructures.
-
-Mais le joueur nature pourrait influencer son développement.
-
-Par exemple :
-
-- Une forêt proche d'un village fournit du bois, mais protège aussi les sols.
-- Une rivière permet l'irrigation, mais peut inonder les habitations.
-- Les pollinisateurs améliorent les rendements agricoles.
-- Les haies favorisent les auxiliaires des cultures.
-- Les zones humides limitent certains risques d'inondation.
-- Une forêt dense peut ralentir l'expansion des routes.
-
-La civilisation pourrait aussi apprendre.
-
-Si elle subit régulièrement des inondations, elle pourrait construire des digues. Si ses cultures sont moins productives, elle pourrait développer de nouvelles techniques agricoles. Si les ressources forestières deviennent rares, elle pourrait se tourner vers d'autres matériaux.
-
-Cela crée une forme de dialogue stratégique entre le joueur et une intelligence artificielle.
-
-# **3. Les ressources : que dépense le joueur Nature ?**
-
-Il faut éviter que le joueur dispose de pouvoirs illimités. Sinon, il n'y a pas de stratégie.
-
-Je verrais quatre ressources principales.
-
-[Green Leaf Texture](https://images.openai.com/static-rsc-4/tydjq_ZJ_NgMQTABS8lW11NVzujf_kyrYb-mcmivqblsT-Yuq5uh9rJNqIU4ekj4y0-zxysTv066yNLra8G-Z54Bip1f91U1J6JDMHWoDlznaF__ZffO4dwY671aj6FNlTFutz-lBFyDxSWw3s6hy09rkSC4RsXZEu9z9ZOjmiXsrr_0Y1-x2EcwPIXJaFin?purpose=inline)
-
-**Énergie vitale**
-
-Permet de faire apparaître et de développer des organismes vivants.
-
-[4ページ目 | 森 木漏れ日 川の写真素材｜写真素材なら「写真AC」無料（フリー）ダウンロードOK](https://images.openai.com/static-rsc-4/dL6tbWqghe95XWODy-oiAWK-4iZrsZkCfxAH4dCc8QSV7CTEi9hRBpdMmMBN5_yTxogunxLNNjaO6ni4cA8nhhd95k4GM2sw25tfnQ_mYG8Ea7tlfdvClsJ16klXdWTgE_x9CDTZ2vjETFr3BqeOS7QQ6ZcFlX8uITAfoPV6uus?purpose=inline)
-
-**Eau**
-
-Nécessaire à la croissance, aux habitats aquatiques et aux équilibres hydriques.
-
-[Experience Nature's Gifts: How Ontario Parks' Four Vital Ecosystem Services Enhance Your Outdoor Adventure - Frontenac and Ontario Parks](https://images.openai.com/static-rsc-4/LM6NWne3q2Y0jtv35JIqoL1SWFa4TE5XDFgCm5XnGlm_oUKsxBIyrVpAO0GTIDiDW26OQp3W9cfvK0zHCWPigCBphV3dj3f7wm3Qz8KizpW5iaehI7teczPRT8kcY_0lDoQFHyHMwi2yJs8fkAJIuynhsYCrb0-LykZEgLYhW9k?purpose=inline)
-
-**Fertilité**
-
-Permet le développement végétal et la régénération des milieux.
-
-[Científicos logran producir alimentos sin la necesidad del Sol gracias a la fotosíntesis artificial](https://images.openai.com/static-rsc-4/ac4NJJdoVldHKgcJnfRRPNUx8nuzGDsXF0AyEThVA_caXvkZLi_al3JYKwptVV8ApondAyyLi5REMuVYB4EGg_-RyIHkogxpnIhyEMDovqN4d3QgTfhPfvWdgvku9ILrSNXzbbg-I_GzTqwdsArP6241M5MPReiZrZYydgUI0VQ?purpose=inline)
-
-**Influence naturelle**
-
-Permet d'agir sur le vent, les précipitations, les saisons et les phénomènes naturels.
-
-Mais je rajouterais une cinquième dimension, qui ne serait pas une ressource à dépenser :
-
-**La résilience écologique.**
-
-Elle mesurerait la capacité globale de l'écosystème à absorber les perturbations, à se régénérer et à conserver ses fonctions.
-
-Elle dépendrait notamment :
-
-- De la diversité des espèces.
-- De la diversité génétique.
-- De la connectivité des habitats.
-- De la qualité des sols.
-- De la diversité fonctionnelle.
-- De la présence de chaînes trophiques complètes.
-
-Cela pourrait devenir une véritable condition de victoire.
-
-# **4. Le système de progression : débloquer de nouvelles possibilités**
-
-Un jeu comme Age of Empires est addictif parce qu'il propose une progression permanente : on développe son économie, on construit, on découvre de nouvelles technologies et on accède à de nouvelles unités.
-
-Il faut absolument retrouver cette sensation.
-
-Je proposerais une progression par grands stades écologiques.
-
-[The Great Plains | The Nature Conservancy](https://images.openai.com/static-rsc-4/CasFk4HV9WG1qQ3ZjAUfk_3cJRDWT65GGfBD89V9FViXPxl3i54Izi3WiQrMh9M6ffWT0CKIPLFUw-OqXLZqjoVD7ooAOJ4-hN8873f6bFgaTME2xlKQvOlhus5sMPix92QrSCzmYx1f_Ndz9yIcBzy8vwZRbOyO8ghQzIlpi1M?purpose=inline)
-
-**1. L'émergence**
-
-Début de partie
-
-Plantes pionnières, insectes, premiers arbres, sols, mares. Construire les fondations du vivant.
-
-[Forest Animals: Lush Ecosystem Wildlife Harmony | AI Art Generator | Easy-Peasy.AI](https://images.openai.com/static-rsc-4/Mq0yxynXUBXsaYnKycVOJhlD31MjJkVd2x9fr0CRmEuwCdQfOI9LneSVitu7SgJVTm0yWXDQKgepd9Y5g6L0N4Ifsmi5XkBc84-UI3BY3V0GQP5E0z2MlIyJGPK6q7kXyQXeWb-cb9MurtzRfRNMA2s0PkDydQVPjbR7lhYBHZE?purpose=inline)
-
-**2. La diversification**
-
-Apparition de nouvelles espèces, chaînes alimentaires, interactions, habitats complexes.
-
-[Paradise Reborn | Africa Rewilding-2025 Africa Untamed](https://images.openai.com/static-rsc-4/WIWKkekO7B4p_iJvxQcLgmU5ysbLXgc9jXwBMvkJ-fbos2sVgjJnwnbk3LyArHS7pIDZrFtFgD3N5JOwchQ-p4A9vmBJsnldMCexRs9p5iRN9NsNy1i6506v8IXzDPab0TffpZHoQ6Yjw6UAXfb3EkqlE0NEQiX81ScSJ8xx0Xg?purpose=inline)
-
-**3. La maturité**
-
-Écosystèmes complexes, cycles naturels, régulation spontanée, forte résilience.
-
-[Isometric Maps (Prompts Included) | Soft Diffusion Gallery](https://images.openai.com/static-rsc-4/j-PtiXI6KnRTFvBzIO6BedDmj45TmDGcOJFzhQid5QEsSmjgr0HdlTDYN5QeEA39oV3EfxQopTRxBvjLiYsf5IE14FcBDHqa6g62vImRCpevPBBwUAiHdTFzZEUdCXJfUG8c80TqTVWdQQq5zcNfbJB2LhGKYoyBBz9twKg95Yw?purpose=inline)
-
-**4. La symbiose**
-
-La nature et la civilisation apprennent à coexister. Agroforesterie, corridors écologiques, villes végétalisées, gestion durable.
-
-Les stades ne devraient pas nécessairement être linéaires. On pourrait débloquer différentes voies de spécialisation.
-
-Par exemple :
-
-- Voie forestière : biodiversité arborée, champignons, grands mammifères.
-- Voie aquatique : rivières, zones humides, amphibiens, poissons.
-- Voie des pollinisateurs : fleurs, insectes, diversité agricole.
-- Voie des grands espaces : prairies, herbivores, prédateurs.
-- Voie des sols : micro-organismes, champignons, humus, cycles nutritifs.
-
-Cela offrirait plusieurs stratégies et rendrait les parties différentes.
-
-# **5. Comment rendre le jeu addictif ?**
-
-C'est probablement la question la plus importante. Un jeu écologique peut être intéressant intellectuellement, mais il faut aussi qu'il soit amusant à jouer.
-
-Je vois six mécaniques particulièrement prometteuses.
-
-**1. Des synergies à découvrir.**
-
-Le joueur découvre progressivement des associations d'espèces particulièrement efficaces.
-
-Par exemple :
-
-- Chêne + champignons mycorhiziens + oiseaux.
-- Prairie fleurie + abeilles + haies.
-- Mare + roseaux + libellules + amphibiens.
-
-Il pourrait exister des centaines de combinaisons, avec des synergies parfois inattendues.
-
-**2. Des événements qui obligent à s'adapter.**
-
-Une sécheresse arrive. Une maladie apparaît. Une espèce invasive se développe. La civilisation construit une route.
-
-Le joueur doit réagir, mais il peut aussi avoir anticipé le problème plusieurs tours auparavant.
-
-**3. Des objectifs intermédiaires.**
-
-Par exemple :
-
-- Faire revenir une espèce disparue.
-- Créer un corridor écologique.
-- Atteindre 30 espèces différentes.
-- Maintenir une rivière en bon état.
-- Créer un écosystème capable de résister à une sécheresse.
-- Favoriser la coexistence entre agriculture et biodiversité.
-
-**4. Des évolutions visibles.**
-
-Il faut que le monde change réellement sous les yeux du joueur. Une prairie devient une forêt, une rivière retrouve ses méandres, les oiseaux reviennent, les animaux se déplacent.
-
-C'est une récompense visuelle et émotionnelle importante.
-
-**5. Des espèces rares et des découvertes.**
-
-Certaines espèces pourraient apparaître uniquement lorsque des conditions précises sont réunies.
-
-Par exemple, une espèce de papillon ne peut apparaître que si :
-
-- Une plante hôte est présente.
-- Une température minimale est atteinte.
-- Un habitat adapté existe.
-- Une certaine connectivité écologique est assurée.
-
-Le joueur aurait alors le plaisir de découvrir et de favoriser de nouvelles espèces.
-
-**6. Des scénarios très différents.**
-
-Une partie dans une région méditerranéenne, une autre dans une forêt boréale, une autre dans un delta, une autre dans une région agricole intensive.
-
-Chaque environnement aurait ses propres espèces, contraintes et possibilités.
-
-# **6. Éviter la guerre : faire de la civilisation un partenaire potentiel**
-
-Je pense qu'il faut éviter un piège : remplacer les armées par des catastrophes naturelles qui détruisent les constructions humaines.
-
-Ce serait simplement un jeu de guerre inversé.
-
-Je privilégierais trois types de relations avec la civilisation.
-
-[The Hidden Cost of Paper: How Many Trees Does the World Cut Each Year?](https://images.openai.com/static-rsc-4/-i2V6f_27J9uBZBoWZo-ELChO1KzRf_4vQ6KbRF-PF9LgTpYNsk47iJgdUBxT2FJnfjK4aqkTyPzYSKfix4CY4XPRhM5P-TLuL2Sn7Ozrlx8hap7cf2NiShLYv-18RjXyASRHzQhqyc8SYoQBzgfrsV7dHS9CSU99QMZiC60zZI?purpose=inline)
-
-**La pression**
-
-La civilisation consomme de l'espace et des ressources. Elle peut provoquer la fragmentation des habitats, la pollution, la surexploitation ou l'appauvrissement des sols.
-
-[Agroforestry as a Nature-Based Solution for Climate Resilience and Food Security | Science-Environment](https://images.openai.com/static-rsc-4/AWVdUNnGSzYcrD8vm1SUM8usQLLbWlrjCwM4DLxQ-_aEadDnc8Tx-JpUzqd7x3gb0Xiyul8yyWsrAyyGxCBVpkHafFZ5nylCQ8VFxOwK-I3iM5jjOntGk1HS-2I81k5eA0AKhpPEXrgNPQA8-jSj1Qg6cxniux7m398JzTZjF68?purpose=inline)
-
-**L'opportunité**
-
-Certaines activités humaines peuvent favoriser la biodiversité : pâturage extensif, agroforesterie, entretien de mares, plantations de haies, jardins.
-
-[The Rise of Eco Villages: A Sustainable Real Estate Trend | Sahar Haji](https://images.openai.com/static-rsc-4/WziY4MShRfQnR1Y8py152mU0_ZApRlZ75SU8S8X9Tnue43Z_LCKe5oBxMzNdP_V6Xoeqr2QCsCg_q8EQp3qBciE1O8p9HmIdn6adfeWVKwr6SIBNfQAPV3wplD5jRIVfxoPSQS0PP-3UVCiCc9bzzUmSMO9YDdupdzV_PwiAaBo?purpose=inline)
-
-**La coopération**
-
-La civilisation peut apprendre à aménager son territoire autrement. Elle peut protéger des zones naturelles, développer des corridors écologiques et restaurer des milieux.
-
-Je pousserais même le concept assez loin : la civilisation pourrait avoir plusieurs trajectoires de développement.
-
-- Expansion intensive : croissance rapide, consommation importante.
-- Développement agricole : augmentation de la production alimentaire.
-- Développement industriel : forte transformation des paysages.
-- Développement raisonné : meilleure gestion des ressources.
-- Développement symbiotique : intégration progressive des écosystèmes dans les activités humaines.
-
-Le joueur ne contrôlerait pas directement ces orientations, mais pourrait influencer les conditions qui les rendent possibles.
-
-C'est aussi une manière de rendre le jeu moins manichéen : la civilisation n'est pas intrinsèquement mauvaise.
-
-# **7. Une mécanique que je trouve particulièrement intéressante : les équilibres écologiques**
-
-Je voudrais insister sur une idée qui pourrait devenir la signature du jeu.
-
-**Le joueur ne cherche pas à maximiser chaque espèce individuellement, mais à maintenir un système d'interactions favorable à l'ensemble.**
-
-Imaginons trois situations :
-
-## **Situation A : la monoculture**
-
-[Fazenda de Floresta de Pinus e Eucalipto, entre São Paulo e Paraná. - Terrenos, sítios e fazendas -  Cruz Machado 1443125406 | OLX](https://images.openai.com/static-rsc-4/Un4vJ9DPOYn2SL1Cu1TzP88Hn1hMD-2W_wqxHRfLAT4OKvo27F5wop1R9Pp-9TIA6jpdltnR-X1kOs5uGmlhlvMv7g95zJXBl21lY1RFeYp-gLjFlw3ci09Ns7pZO8L1ywrkBEjPviZ76Utemn_zg5ZmuQbLXm_CGFcjqOMZWYg?purpose=inline)
-
-[pr.olx.com.br](https://pr.olx.com.br/regiao-de-ponta-grossa-e-guarapuava/terrenos/fazenda-de-floresta-de-pinus-e-eucalipto-entre-sao-paulo-e-parana-1443125406?utm_source=chatgpt.com)
-
-- Beaucoup d'arbres.
-- Peu d'espèces différentes.
-- Faible diversité génétique.
-- Vulnérabilité aux maladies et aux perturbations.
-
-  Écosystème fragile
-
-## **Situation B : la biodiversité déséquilibrée**
-
-[Invasive plant threatens livelihoods in Colombia’s largest coastal wetland](https://images.openai.com/static-rsc-4/OztrSFVozuAvxiikTad6-YimRy9pHx1TS-Lp0Vi2qPXrr-t3b2bzjfdkMQHTcga7anrjM10p3F8Bk_CX22gi19UMEdtYVq3QV6TQ1PHWcdloEeapgBI7ziT0E2MXIAOfUo9_R_4wO7N8O03RWvPW-DTx2t7glV8AH1FEz7iqCh0?purpose=inline)
-
-[ny1.com](https://ny1.com/nyc/all-boroughs/ap-top-news/2026/05/12/invasive-plant-threatens-livelihoods-in-colombias-largest-coastal-wetland?utm_source=chatgpt.com)
-
-- Beaucoup d'espèces.
-- Une espèce invasive domine.
-- Forte compétition.
-- Certaines espèces locales disparaissent.
-
-  Écosystème instable
-
-## **Situation C : l'écosystème fonctionnel**
-
-[AI makes rewilding look tame—and misses its messy reality](https://images.openai.com/static-rsc-4/hIxJCACJ6q-YkktxKW-8RUkUD4jkNDc1btn_V9iwECCHMoi2364T1fZzdhAZI3PhftJeP_NljmcRecWQ9Pk208zMsfw8fXh4CTEBVyrCGoDO2Lla-4kyg_GBGSZytp2Ok47IBU49XHfzxGcpQcZqHYceXCw6HE1mRPDnnXQBv88?purpose=inline)
-
-[phys.org](https://phys.org/news/2026-03-ai-rewilding-messy-reality.html?utm_source=chatgpt.com)
-
-- Diversité végétale et animale.
-- Chaînes trophiques fonctionnelles.
-- Habitats connectés.
-- Cycles de matière et de nutriments actifs.
-
-  Écosystème résilient
-
-Il serait intéressant de ne pas afficher directement toutes les relations et de laisser le joueur les découvrir.
-
-Il pourrait disposer d'un outil d'analyse écologique qui révèle progressivement :
-
-- Les espèces dominantes.
-- Les espèces en déclin.
-- Les relations trophiques.
-- Les risques de propagation des maladies.
-- Les zones de fragilité.
-- Les fonctions écologiques manquantes.
-
-On pourrait même avoir des surprises : une espèce apparemment insignifiante peut se révéler essentielle à l'équilibre général.
-
-# **8. À quoi ressemblerait concrètement une partie ?**
-
-Je te propose un exemple de début de partie pour voir comment les mécaniques s'articuleraient.
-
-[Dorfromantik](https://images.openai.com/static-rsc-4/3M5ktdrmpI2ZQdGyR2zWLIg_CpOl9_YX3Oo-UZ3ejT7Yn32RAvoTXpORZSQCDjKiGKyboWF8_2T7gWHsWk1x-IspxSyMtC2HORIMJ4bVFwIAzkY8Vm8hnek1wv4067_PMVo5TpUDxCdkA6QtmCQEeVySr5lJI0xLXLE58rNmJP8?purpose=inline)
-
-[store.playstation.com](https://store.playstation.com/en-us/product/EP0822-PPSA29024_00-DORFROMANTIK0PS5?utm_source=chatgpt.com)
-
-**Situation initiale :**
-
-Une petite civilisation apparaît au bord d'une rivière. Elle dispose de quelques habitations, de champs et d'un moulin. Le territoire comporte une prairie, une petite forêt et quelques zones humides.
-
-**Tour 1 :** Le joueur développe une prairie fleurie. Cela attire les insectes pollinisateurs.
-
-**Tour 2 :** Il favorise l'apparition de haies entre les champs. Des oiseaux et des insectes auxiliaires s'installent.
-
-**Tour 3 :** La civilisation étend ses cultures. Les haies deviennent fragmentées. Le joueur doit trouver une autre manière de maintenir les connexions écologiques.
-
-**Tour 4 :** Une sécheresse arrive. Les sols les plus pauvres deviennent vulnérables. Les zones humides permettent de maintenir certains habitats.
-
-**Tour 5 :** Les lapins se multiplient. Le joueur favorise le retour des renards, mais doit aussi veiller à préserver les populations de lapins.
-
-**Tour 6 :** La civilisation constate que les cultures proches des haies sont plus productives et commence à développer l'agroforesterie.
-
-On obtient une véritable histoire émergente. Chaque partie raconte quelque chose de différent.
-
-# **9. Une proposition supplémentaire : le jeu pourrait avoir deux échelles de temps**
-
-C'est une dimension que je trouve très prometteuse.
-
-La civilisation et la nature ne fonctionnent pas au même rythme.
-
-- Les animaux peuvent se déplacer en quelques instants.
-- Les insectes peuvent se reproduire sur plusieurs cycles courts.
-- Les plantes poussent sur plusieurs saisons.
-- Les forêts mettent des décennies à atteindre leur maturité.
-- Les sols évoluent parfois sur des siècles.
-
-Cela pourrait se traduire par deux échelles de jeu :
-
-**Échelle tactique :** les actions immédiates, les saisons, les déplacements d'espèces, les événements climatiques.
-
-**Échelle stratégique :** l'évolution du paysage, la succession écologique, les transformations de la civilisation, les changements climatiques à long terme.
-
-Cela permettrait de retrouver le plaisir de construire quelque chose progressivement, sans réduire la nature à des unités qui apparaissent instantanément.
-
-# **10. Une première proposition de gameplay**
-
-Pour synthétiser, voici comment je structurerais un premier prototype.
-
-# **NATURA — Le monde vivant**
-
-Concept de jeu de stratégie en temps réel, avec pause possible.
-
-[Teaching with videogames: Geography and Environmental Science with TerraNil | ACMI: Your museum of screen culture](https://images.openai.com/static-rsc-4/4uhno4sdpHOz9ZvrUyOAQz2BRnqHLj8q1VPFWW3Y_-6iNLpRMIjrysMPgvUR7Pl78u7Zku83WtNuiISs1qyZ9A-EwljvfJgxjqIwHYHpPekgfS4LpJh4sgFUUtdnUzK19rohW4urzpDKZv-64gtezE_Ai2U3opKcfc2TmVzE4D8?purpose=inline)
-
-[acmi.net.au](https://www.acmi.net.au/education/school-program-and-resources/game-lessons/teaching-with-videogames-geography-and-environmental-science-with-terranil/?utm_source=chatgpt.com)
-
-JOUEUR
-
-**La Nature**
-
-ADVERSAIRE / PARTENAIRE
-
-**La Civilisation**
-
-RESSOURCES
-
-**Eau, fertilité, énergie, influence**
-
-OBJECTIF
-
-**Résilience et coexistence**
-
-**Les six actions principales**
-
-1. Planter / faire apparaître des espèces.
-2. Favoriser / réguler les populations.
-3. Transformer les habitats.
-4. Influencer les éléments naturels.
-5. Développer les interactions écologiques.
-6. S'adapter aux perturbations et aux activités humaines.
-
-   **Les indicateurs de réussite**
-
-- Biodiversité et diversité fonctionnelle.
-- Qualité des sols et de l'eau.
-- Connectivité écologique.
-- Résilience face aux perturbations.
-- Capacité de coexistence avec la civilisation.
-
-## **11. Trois choix de conception qui me semblent déterminants**
-
-Je terminerais avec trois questions fondamentales, car elles pourraient orienter très différemment le développement du jeu.
-
-**1. Quel degré de contrôle donner au joueur ?**
-
-- A. Contrôle direct : on place des arbres, des animaux, des espèces, comme on construit des unités dans AoE.
-- B. Contrôle indirect : on crée des conditions favorables et les espèces apparaissent et se développent naturellement.
-- C. Hybride : on peut introduire des espèces, mais leur développement reste soumis aux dynamiques écologiques.
-
-Je privilégierais C.
-
-**2. Quel rapport à la civilisation ?**
-
-- A. La civilisation est une menace à contenir.
-- B. La civilisation est autonome, et le joueur cherche à équilibrer son développement.
-- C. La civilisation est progressivement amenée à coopérer avec la nature.
-
-Je privilégierais B, avec une possibilité d'évolution vers C.
-
-**3. Quelle ambition pour la simulation écologique ?**
-
-- A. Une simulation assez simple, avec quelques règles et des synergies prédéfinies.
-- B. Une simulation relativement crédible, avec des interactions entre espèces, ressources, habitats et perturbations.
-- C. Une simulation écologique ambitieuse, où les dynamiques émergent d'un ensemble de mécanismes interconnectés.
-
-Je privilégierais B au départ, avec une architecture permettant d'aller vers C.
-
-**Mon intuition la plus forte :** il ne faut surtout pas faire un jeu où l'on remplace les soldats par des animaux, les bâtiments par des arbres et les armes par des catastrophes naturelles. Il faut changer la logique même du jeu.
-
-Dans Age of Empires, on cherche à accumuler des ressources, développer une puissance et dominer un territoire. Dans ce nouveau jeu, on chercherait à construire des conditions favorables à l'émergence d'un monde vivant.
-
-Et il y aurait une mécanique de récompense très différente : non pas voir son armée devenir plus puissante, mais observer un écosystème devenir progressivement autonome, complexe et résilient.
-
-**C'est cette autonomie du vivant qui pourrait être la véritable victoire.**
-
-
-
-
-
-On pourrait même prévoir un contrôle progressif. Par exemple, on contrôle certaines espèces pionnières, puis peu à peu, on débloque la possibilité de contrôler des espèces plus hautes dans la chaîne, plus complexes, faire migrer les troupeaux de bisons, etc.
-
-Oui ! Et je pense même que tu viens de mettre le doigt sur une mécanique qui pourrait devenir l'une des plus originales du jeu : **le joueur ne contrôle pas seulement des espèces, il développe progressivement sa capacité à influencer le vivant.**
-
-Cela permet de retrouver une sensation fondamentale d'Age of Empires : le plaisir de débloquer de nouvelles unités, de nouvelles possibilités et de nouvelles stratégies. Mais avec une logique écologique plutôt que militaire.
-
-Je verrais un système de progression en plusieurs niveaux.
-
-# **1. Une maîtrise progressive du vivant**
-
-Le joueur commence avec des organismes simples, relativement faciles à influencer, puis accède progressivement à des organismes plus complexes, dont les comportements sont moins prévisibles.
-
-Recovering forestDecades or longerStartPioneersGrassesShrubsTreesSoil depthBiomassLayers
-
-Forest community
-
-A recovering forest develops high biomass and layered structure.
-
-Type
-
-PrimarySecondary
-
-Donner votre avis
-
-Je proposerais cinq niveaux de maîtrise.
-
-[Vibrant Miniature Ecosystem: Moss, Lichen, and Grass with Water Droplets.](https://images.openai.com/static-rsc-4/gPQ3N3vWn_gV05KoRH4owihwYewZTMtlp-ZCFFh-yoh4hBRcD86XmF3QnHtot1cqjRt4WA2ZLBjFn_UbdvsH9sVUmpKluj1sEYRXHKFyaNeJuHyPxdBDRC11cK-XJdckegpR2zf_zNM3VxQsGawnMk7QrT7NGYB1UmIzOkc6EfaCmL6AbQJYKcxy0AMRc_tH?purpose=inline)
-
-**Niveau 1 — Les pionniers**
-
-Début de partie
-
-- Mousses et lichens.
+Espèces pionnières :
+- Mousses.
+- Lichens.
 - Graminées.
 - Fleurs sauvages.
 - Petits insectes.
 
-Actions : semer, favoriser la croissance, sélectionner les sols, amorcer la colonisation.
+Capacités :
+- Semer.
+- Favoriser la croissance.
+- Améliorer les sols.
+- Introduire des plantes pionnières.
 
-[Vibrant Digital Painting of a Lush Forest Scene | Deep Dream Generator](https://images.openai.com/static-rsc-4/tJOJJ70qN5_Z6awouuDI9FcaVHx5UP6xXbxgGiB9iXEBi0xhPievQqEhRzmJR7mI60b0mOcAHJiF-D029ikadydQqcorESM_kS0oHjKqP3N31BZM16pXjNgoQ1XQ5xOqkGBu5Tvw-Io5vOQu2HC2SbI3I3-QLkStkV-fnR1PqFU?purpose=inline)
+**Stade 2 — La diversification**
 
-**Niveau 2 — Les communautés**
-
-- Arbustes et jeunes arbres.
+Espèces :
+- Arbustes.
+- Jeunes arbres.
 - Pollinisateurs.
-- Petits mammifères.
 - Oiseaux.
+- Petits mammifères.
 - Champignons.
 
-Actions : favoriser les interactions, créer des habitats, réguler les populations, développer les premières chaînes alimentaires.
+Capacités :
+- Développer les habitats.
+- Favoriser les interactions.
+- Introduire des espèces animales.
+- Influencer les populations.
 
-[Ab in den Wald – aber mit Rücksicht auf die kleinen Waldbewohner | Hundesportverein Nußloch 1986 e. V., 69226 Nußloch | NUSSBAUM.de](https://images.openai.com/static-rsc-4/etfgmxlrW3G6rUmY180svkcqzo-Jz3zHih7qKxgQcihhc4j_XhlmzbAHfoEzuyEHAscRrAdpqqEdumoWtiDo7OH8Ig8rdldE85Qo8_Gm0LzLdX-7o556X0ju88Nvukhi2tA1D1HqwDdUuVe7phKj3Ju5d6hLty88m43VC64EnZg?purpose=inline)
+**Stade 3 — Les écosystèmes complexes**
 
-**Niveau 3 — Les écosystèmes complexes**
-
+Espèces :
 - Arbres matures.
-- Cerfs et sangliers.
-- Renards et rapaces.
-- Amphibiens et poissons.
+- Cerfs.
+- Sangliers.
+- Renards.
+- Rapaces.
+- Amphibiens.
+- Poissons.
 
-Actions : influencer les déplacements, favoriser la reproduction, réguler les populations et développer les équilibres trophiques.
+Capacités :
+- Favoriser la reproduction.
+- Influencer les déplacements.
+- Réguler les populations.
+- Développer les chaînes alimentaires.
 
-[Animal Migrations | National Geographic](https://images.openai.com/static-rsc-4/0bVyoAdFvMJ7uzR1_pq1e9VUI2bK_Lc0_I9IRB7qMTDsUW5G2Cf2BbWAVJM_DRmZGbuKOmfP_pP-YDqkiG9KtQb854i0g6tGQoWCxdPnkuiolFVH8zI2TSQYNXNcRWvaZC1UoHoTDqcqH0qcsZrRRx2U5Ng43rphC7ivG3A4ORc?purpose=inline)
+**Stade 4 — Les grands équilibres**
 
-**Niveau 4 — Les grands équilibres**
-
+Espèces :
 - Bisons.
-- Loups.
 - Grands herbivores.
+- Loups.
 - Grands prédateurs.
 - Espèces migratrices.
 
-Actions : guider des troupeaux, favoriser les migrations, rétablir les corridors écologiques, influencer les relations entre populations.
+Capacités :
+- Guider des troupeaux.
+- Favoriser les migrations.
+- Coordonner des populations.
+- Développer les corridors écologiques.
 
-[Selous Game Reserve Day Trip – Tanzania’s Untouched Wildlife Paradise - Triptrek Tourism](https://images.openai.com/static-rsc-4/rlRWzOfD2_Ka8yV_yyzr9I8kpfbbsuZQZ4w-C1EZMl2tAHpFFATqAmfd4SYMaHeR3IfLD-_9hXsR3gVB7I5U8xhoqGwZuJS6ApNi_V5GT5wPvure_Qxl7cKv0sqgEfftlZ3ALnsoxn8A93EIWDFvG9MON5Z3A0slt-og15kXI2M?purpose=inline)
+**Stade 5 — La régulation globale**
 
-**Niveau 5 — La régulation globale**
+Capacités :
+- Influencer les cycles saisonniers.
+- Favoriser les migrations à grande échelle.
+- Coordonner plusieurs habitats.
+- Favoriser les dynamiques de régénération.
+- Maintenir les équilibres à l'échelle du territoire.
 
-- Grandes dynamiques migratoires.
-- Équilibres entre habitats.
-- Cycles de reproduction.
-- Régulation des grands territoires.
+## 6.3. Les spécialisations
 
-Actions : influencer les grandes dynamiques écologiques, les migrations saisonnières et la résilience des paysages.
+L'arbre de progression doit proposer plusieurs branches.
 
-Une nuance importante : je ne ferais pas correspondre exactement la progression à la taille ou à la position dans la chaîne alimentaire. Un champignon ou un pollinisateur peut être écologiquement très complexe. La progression devrait plutôt refléter la capacité du joueur à comprendre et influencer des organismes et des interactions de plus en plus complexes.
+- Maîtrise végétale.
+- Maîtrise aquatique.
+- Maîtrise des pollinisateurs.
+- Maîtrise des sols.
+- Maîtrise des populations animales.
+- Maîtrise des prédateurs.
+- Maîtrise des migrations.
+- Maîtrise des phénomènes climatiques.
 
-# **2. Contrôler une espèce ne signifie pas la commander**
+Les spécialisations permettent de développer différentes stratégies sans imposer un parcours unique.
 
-C'est une distinction que je trouve particulièrement intéressante.
+---
 
-Prenons les bisons.
+# 7. LE GAMEPLAY : LES ACTIONS DU JOUEUR
 
-[Black Hills Bronco Adventures | Premier Bronco Tours in South Dakota](https://images.openai.com/static-rsc-4/ADZ520dtmePeGkTmbcMt94TBzXcRXI15NXtIpWBLQvN-vepIPHfAQxWyWUTTdwWTUbFD0K5g56rpqhy1xz-738JVUtIwyoctKmKPlvke--rxf_yTxgGFK9ZmVYU1MaJirSAA0Q5RxfY0SSBqWNFkzJg59x6QOHrBRLdsDlLDOv8?purpose=inline)
+Les actions doivent être accessibles depuis une interface simple, inspirée des RTS classiques.
 
-[Gallery Item Display](https://images.openai.com/static-rsc-4/qddqhLqExlzIcIwOvRkfJlaMm-J20xyoJ9Cy8rw0bmR2dH_NBLsrGD0hpwfwBn5QXCcUe-W1QkT0MPgYVVn5cjASKRP4BmEf8dVoDcGq59i-pH1L9eZNf5Dmm3XdR6awnVQw2NlN87p7LDrebmEXBpoMCWi5gJRmy4pcHdMN62Q?purpose=inline)
+## 7.1. Actions végétales
 
-[‎Pradera americana - Wild Ones 3: Mundo de lo salvaje (temporada 1, episodio 8) - Apple TV (BO)](https://images.openai.com/static-rsc-4/YhMGaEUPLXCeI0NS1TmOcSvWu5J7ZCNVO7yiMBr5Mg5bThxylrLAD990QjisG28QxdSEjTlrpCmQRHYfUxgvcen1V9hTWT5FEPLD5ouRz3cStgzbMGGlVTzZePSQ3c3Gnj0AyQt7tlaBRm7yAkGNERQjEcjri523LVooIp_fi_s?purpose=inline)
+- Planter une espèce.
+- Semer une prairie.
+- Favoriser une espèce existante.
+- Développer une forêt.
+- Créer une haie.
+- Favoriser la régénération naturelle.
+- Introduire des plantes aquatiques.
 
-12
+## 7.2. Actions animales
 
-Au début, le joueur ne pourrait pas les contrôler directement.
-
-Il pourrait :
-
-- Développer les prairies.
-- Favoriser les plantes dont ils se nourrissent.
-- Préserver les points d'eau.
-- Créer des espaces de tranquillité.
-
-Les bisons pourraient alors apparaître naturellement.
-
-Plus tard, le joueur débloquerait de nouvelles capacités :
-
-| Maîtrise     | Capacité                                    |
-| ------------ | ------------------------------------------- |
-| Observation  | Connaître la taille du troupeau et son état |
-| Attraction   | Favoriser son déplacement vers une zone     |
-| Orientation  | Influencer une direction de migration       |
-| Coordination | Guider plusieurs troupeaux                  |
-| Migration    | Organiser des déplacements saisonniers      |
-
-Mais même au dernier niveau, les bisons conserveraient leurs besoins et leurs comportements.
-
-Un troupeau ne traversera pas une zone dépourvue d'eau ou de nourriture simplement parce que le joueur le souhaite.
-
-Cela crée un gameplay intéressant : le joueur doit aménager le territoire pour que ses intentions deviennent possibles.
-
-# **3. Un système de contrôle qui consomme des ressources**
-
-Il faudrait que contrôler les espèces ait un coût.
-
-Je proposerais une ressource supplémentaire : **l'influence écologique**.
-
-Elle pourrait être utilisée pour :
-
-- Attirer une population vers un habitat.
+- Introduire une population.
 - Favoriser la reproduction.
-- Orienter une migration.
-- Encourager la dispersion d'une espèce.
-- Favoriser une interaction entre deux espèces.
+- Attirer une population.
+- Encourager la dispersion.
+- Influencer les déplacements.
+- Guider un troupeau.
+- Favoriser les migrations.
 
-L'influence pourrait être régénérée par la qualité et la diversité de l'écosystème.
+## 7.3. Actions environnementales
 
-Cela crée un cercle vertueux :
+- Créer une mare.
+- Favoriser un cours d'eau.
+- Modifier localement l'humidité.
+- Favoriser la formation d'humus.
+- Influencer les vents.
+- Favoriser les précipitations.
+- Favoriser la dispersion des graines.
 
-1. Le joueur développe un écosystème diversifié.
-2. L'écosystème devient plus riche et plus fonctionnel.
-3. Il gagne davantage de capacité d'influence.
-4. Il peut agir sur des dynamiques plus complexes.
-5. Il débloque de nouvelles possibilités.
+## 7.4. Actions écologiques
 
-La progression devient donc liée à la qualité de ce que le joueur construit, et pas simplement à l'accumulation de ressources.
+- Favoriser la pollinisation.
+- Développer les relations entre espèces.
+- Favoriser les interactions prédateur-proie.
+- Favoriser la décomposition.
+- Réguler une espèce trop abondante.
+- Restaurer un habitat.
+- Créer un corridor écologique.
 
-# **4. Des actions collectives : les migrations et les grands mouvements**
+Chaque action doit avoir :
+- Un coût.
+- Une portée.
+- Une durée éventuelle.
+- Des conditions d'utilisation.
+- Des effets directs et indirects.
+- Des conséquences écologiques possibles.
 
-Je pense qu'il faut absolument développer cette dimension.
+---
 
-Au lieu de contrôler uniquement des individus, le joueur pourrait progressivement agir sur des populations entières.
+# 8. LES INTERACTIONS ÉCOLOGIQUES
 
-Quelques exemples :
+C'est l'un des systèmes les plus importants du jeu.
 
-[The Bigger, the Better. Why do animals join herds? Because a… | by Avi Loeb | Medium](https://images.openai.com/static-rsc-4/4-3XxefsFZXkp4aWyj1-AVAVg2aeXFglgLwPgJPaTinMUm7reMWfW_fVg6sclef5NAboHVsTEkt9OpJTXY24QXROJiumNOYyenr9L60QQFKzNFo_46NpmuxkaTnBGyukXfv7SzScVUNdVJVqI-3mdUY4m1CDbxUQodZJc7j8Yc8?purpose=inline)
+Les espèces ne sont pas indépendantes : elles forment un réseau d'interactions.
 
-**Migration des herbivores**
+## 8.1. Types d'interactions
 
-Déplacer des troupeaux vers de nouveaux pâturages, éviter la surexploitation d'une zone et favoriser la dispersion des graines.
+**Prédation**
 
-[U.S. Fish and Wildlife Service | U.S. Fish & Wildlife Service](https://images.openai.com/static-rsc-4/QfVv_5SGwIj1ou6yucf7XHvjONQJEKh-104m2GkZjZtrcOXjsJhySicWq9NXpDKCCnaVwOXYl0-NloB5Ydo8IhKZxQATaBo-LeeYIDmULC9qfyEsdsBXRZ5tpjPfYDCE7hfegcbhMAtC4LY1gEeVghn5jvZ8ch-e1g5neFb1VT8?purpose=inline)
+Un organisme consomme un autre organisme.
 
-**Migration des oiseaux**
+Exemple : renards et lapins.
 
-Favoriser les haltes migratoires, préserver les zones humides et connecter différents habitats.
+**Herbivorie**
 
-[What a Wolf Tattoo Says: Lone Wolf, Pack & Fenrir](https://images.openai.com/static-rsc-4/Jat1I9DKLRY-unhijq0fA3nu9wFSiHoTVsH6baiDoo4rqodnXgHQaEw-c_36YNLJ6Oh6oGEaZ-NhsBmhqx3iDw5BH1aqbRpdbJi4VVmF34yN_TsImZ1r56Qzi8g9QOXW5SQUuE2L7hL-XhSSa-F615vEt8C6IfRrN_bMT6Zir7E?purpose=inline)
+Un animal consomme des végétaux.
 
-**Déplacement des prédateurs**
+Exemple : cerfs et jeunes pousses.
 
-Rééquilibrer certaines populations d'herbivores et éviter leur concentration excessive.
+**Pollinisation**
 
-[Fish are getting smaller in warmer waters, but no one can agree why - The Washington Post](https://images.openai.com/static-rsc-4/AYrlCqch4KftacfpRTFg8VffjkrOLUj8PHBxR6hINJay_t8eSgSc4dNBCieBYdQKeaObmzA-_tIC0r8HW4mj_eZmn_r6DU6uk-xUDZq9AsFT_6dl1DpEX6Qz2XLsPCZSjtrOfhsyryO4egKjJbJx5mSiwoZK7567WIxz5dgnRP8?purpose=inline)
+Un organisme facilite la reproduction d'une plante.
 
-**Migrations aquatiques**
+Exemple : abeilles et fleurs.
 
-Favoriser les déplacements des poissons entre rivières, lacs et zones de reproduction.
+**Dispersion**
 
-Ces mouvements pourraient être de véritables événements de jeu, avec des conséquences sur plusieurs régions.
+Un organisme favorise la propagation d'une autre espèce.
 
-# **5. Débloquer des pouvoirs grâce aux découvertes écologiques**
+Exemple : oiseaux et graines.
 
-Autre idée : ne pas avoir un arbre technologique classique, mais un **arbre de connaissances du vivant**.
+**Décomposition**
 
-Par exemple :
+Les organismes décomposeurs transforment la matière organique et contribuent au recyclage des nutriments.
 
-## **Arbre de maîtrise écologique**
+**Compétition**
 
-Illustration conceptuelle de la progression
+Plusieurs espèces utilisent les mêmes ressources ou habitats.
 
-**Compréhension des sols**
+**Symbiose et mutualisme**
 
-Fertilité · Humidité · Décomposition
+Deux organismes bénéficient d'une interaction.
 
-**Maîtrise végétale**
+Exemple : arbres et champignons mycorhiziens.
 
-Forêts · Prairies
+## 8.2. Les chaînes alimentaires
 
-**Maîtrise aquatique**
+Le jeu doit permettre de visualiser les principales chaînes alimentaires.
 
-Rivières · Mares
+Exemple :
 
-**Maîtrise des interactions**
+Prairie → Lapins → Renards.
 
-Pollinisation · Prédation · Symbiose
+Autre exemple :
 
-**Maîtrise des populations**
+Végétation aquatique → Insectes → Amphibiens → Oiseaux prédateurs.
 
-Reproduction · Dispersion · Migration
+Les chaînes alimentaires peuvent se combiner pour former des réseaux trophiques.
 
-**Maîtrise des grands équilibres**
+Le joueur doit pouvoir identifier les relations manquantes ou déséquilibrées.
 
-Écosystèmes · Paysages · Résilience
+## 8.3. Les synergies
 
-Les connaissances pourraient être débloquées en réalisant certaines expériences :
+Certaines associations d'espèces créent des bénéfices supplémentaires.
 
-- Pour débloquer le contrôle des pollinisateurs : avoir développé plusieurs plantes à fleurs.
-- Pour débloquer les grands herbivores : avoir constitué des prairies suffisamment vastes.
-- Pour débloquer les prédateurs : avoir des populations de proies suffisantes.
-- Pour débloquer les migrations : avoir créé plusieurs habitats connectés.
+Exemples :
+- Haies + pollinisateurs + cultures.
+- Arbres + champignons + micro-organismes.
+- Mare + roseaux + amphibiens.
+- Prairie + herbivores + décomposeurs.
+- Forêt diversifiée + oiseaux + prédateurs.
 
-Ainsi, le joueur ne débloque pas une capacité simplement parce qu'il a accumulé 500 unités de ressources : il la débloque parce qu'il a construit les conditions écologiques qui la rendent possible.
+Ces synergies constituent une source importante de progression et de récompense.
 
-# **6. Une idée supplémentaire : les espèces pourraient avoir des personnalités comportementales**
+Elles doivent cependant rester dépendantes des conditions locales, plutôt que fonctionner comme des bonus automatiques.
 
-Pour renforcer l'attachement aux espèces, je donnerais à chacune des caractéristiques comportementales.
+---
 
-Par exemple :
+# 9. LES DÉSÉQUILIBRES ET LES PERTURBATIONS
 
-- Les bisons : grégaires, migrateurs, consommateurs de grandes surfaces herbacées.
-- Les renards : territoriaux, opportunistes, solitaires.
-- Les loups : sociaux, territoriaux, chasseurs en groupe.
-- Les abeilles : organisées en colonies, très dépendantes des ressources florales.
-- Les cerfs : grégaires, mobiles, sensibles à la pression des prédateurs.
+Les perturbations constituent un moteur central du gameplay.
 
-Le joueur apprendrait progressivement à connaître ces comportements.
+Le joueur doit apprendre à anticiper et gérer les risques.
 
-Et certaines espèces pourraient même devenir des sortes de personnages récurrents : un troupeau qui traverse régulièrement la carte, une population de loups qui établit un territoire, une colonie d'oiseaux qui revient chaque année.
+## 9.1. Les risques naturels
 
-Cela donnerait une dimension émotionnelle au jeu, sans tomber dans l'anthropomorphisme.
+**Incendies**
 
-## **Ce que je retiendrais comme principe fondamental**
+Facteurs :
+- Sécheresse.
+- Température élevée.
+- Accumulation de biomasse.
+- Conditions météorologiques.
+- Végétation inflammable.
 
-Je pense qu'il faut trois niveaux de pouvoir, qui coexistent :
+Conséquences :
+- Destruction de végétation.
+- Mortalité animale.
+- Modification des habitats.
+- Érosion éventuelle.
 
-# **01**
+La régénération post-incendie doit faire partie du gameplay.
 
-**Créer les conditions**
+**Maladies**
 
-Le joueur aménage les habitats et les ressources. La nature fait le reste.
+Facteurs :
+- Densité de population.
+- Sensibilité des espèces.
+- Conditions environnementales.
+- Transmission entre individus.
 
-# **02**
+Conséquences :
+- Mortalité.
+- Réduction de la reproduction.
+- Déclin d'une population.
 
-**Influencer les populations**
+**Sécheresses**
 
-Le joueur favorise la reproduction, la dispersion, les déplacements et les interactions.
+Conséquences :
+- Diminution de la disponibilité en eau.
+- Stress végétal.
+- Déplacement des animaux.
+- Risques d'incendie.
 
-# **03**
+**Inondations**
 
-**Coordonner les dynamiques**
+Conséquences :
+- Modification des habitats.
+- Déplacement des populations.
+- Érosion.
+- Régénération de certaines zones humides.
 
-Le joueur peut agir sur des troupeaux, des migrations et des équilibres à l'échelle de paysages entiers.
+**Tempêtes**
 
-Et surtout, je conserverais une règle : **plus le joueur contrôle une espèce, plus il doit comprendre et respecter ses besoins écologiques.**
+Conséquences :
+- Chute d'arbres.
+- Destruction d'habitats.
+- Dispersion des organismes.
+- Modification du paysage.
 
-C'est ce qui différencierait profondément ce jeu d'un RTS traditionnel.
+## 9.2. Les déséquilibres biologiques
 
-On pourrait même imaginer que la véritable maîtrise finale ne consiste plus à contrôler les espèces individuellement, mais à créer un écosystème tellement bien construit que les espèces se régulent et interagissent spontanément, sans intervention permanente du joueur.
+Le jeu doit également gérer :
 
-Autrement dit, le joueur commence comme un jardinier, devient progressivement un gestionnaire du vivant, et termine comme l'architecte d'un monde autonome.
+- Surpopulation d'une espèce.
+- Surpâturage.
+- Monoculture.
+- Espèces invasives.
+- Disparition de prédateurs.
+- Dégradation des sols.
+- Prolifération d'algues.
+- Isolement des populations.
+
+## 9.3. Les risques ne sont pas toujours négatifs
+
+Une perturbation peut également contribuer à la régénération.
+
+Un incendie modéré peut favoriser certaines espèces pionnières. Une crue peut enrichir des sols. La présence d'herbivores peut maintenir une prairie ouverte.
+
+Le jeu doit donc éviter de présenter toute perturbation comme une catastrophe.
+
+L'objectif est de comprendre les dynamiques et d'en limiter les conséquences destructrices, sans chercher à supprimer tous les changements naturels.
+
+---
+
+# 10. LA CIVILISATION HUMAINE
+
+## 10.1. Une civilisation autonome
+
+La civilisation est contrôlée par une intelligence artificielle.
+
+Elle possède :
+- Une population.
+- Des besoins alimentaires.
+- Des besoins en matériaux.
+- Des besoins en eau.
+- Des besoins en espace.
+- Des infrastructures.
+- Des orientations économiques.
+
+Elle évolue sans être directement commandée par le joueur Nature.
+
+## 10.2. Les bâtiments et infrastructures
+
+La civilisation peut construire :
+
+- Habitations.
+- Champs agricoles.
+- Routes.
+- Exploitations forestières.
+- Moulins.
+- Barrages.
+- Villages.
+- Villes.
+- Infrastructures industrielles.
+
+Chaque infrastructure transforme son environnement.
+
+Une route fragmente les habitats. Un champ transforme la végétation. Un barrage modifie le fonctionnement d'une rivière.
+
+## 10.3. Les trajectoires de développement
+
+La civilisation peut suivre différentes orientations :
+
+1. Expansion intensive.
+2. Développement agricole.
+3. Industrialisation.
+4. Gestion raisonnée des ressources.
+5. Développement symbiotique avec la nature.
+
+Ces orientations ne sont pas des choix directs du joueur. Elles résultent des conditions économiques, environnementales et des possibilités d'adaptation de la civilisation.
+
+## 10.4. Coopération et coexistence
+
+Le joueur peut favoriser des conditions permettant à la civilisation de développer des pratiques compatibles avec la biodiversité.
+
+Exemples :
+- Agroforesterie.
+- Haies agricoles.
+- Zones humides protégées.
+- Corridors écologiques.
+- Agriculture diversifiée.
+- Villes végétalisées.
+- Gestion durable des ressources.
+
+La coexistence constitue une voie de réussite particulièrement intéressante.
+
+---
+
+# 11. CONDITIONS DE RÉUSSITE ET OBJECTIFS
+
+Le jeu ne doit pas se limiter à un score unique.
+
+Il propose plusieurs indicateurs complémentaires.
+
+## 11.1. Indicateurs écologiques
+
+- Richesse spécifique.
+- Diversité fonctionnelle.
+- État des populations.
+- Qualité des sols.
+- Qualité de l'eau.
+- Connectivité des habitats.
+- Fonctionnement des chaînes trophiques.
+- Résilience écologique.
+
+## 11.2. Indicateurs de coexistence
+
+- Part du territoire conservant des habitats naturels.
+- Fragmentation écologique.
+- Compatibilité des activités humaines.
+- Disponibilité des ressources.
+- État des écosystèmes à proximité des villes.
+
+## 11.3. Les objectifs de scénario
+
+Chaque scénario peut proposer plusieurs objectifs :
+
+- Restaurer une forêt dégradée.
+- Faire revenir une espèce disparue localement.
+- Développer une prairie riche en pollinisateurs.
+- Restaurer une rivière.
+- Créer un corridor écologique.
+- Maintenir une population de grands herbivores.
+- Préserver un écosystème face à une sécheresse.
+- Accompagner une civilisation vers un développement durable.
+
+La réussite peut être obtenue de différentes manières.
+
+La victoire ultime consiste à obtenir un écosystème suffisamment diversifié, fonctionnel et résilient pour se maintenir avec peu d'interventions du joueur.
+
+---
+
+# 12. STRUCTURE DES PARTIES ET MODES DE JEU
+
+## 12.1. Campagne
+
+La campagne accompagne la progression du joueur à travers plusieurs environnements.
+
+Exemples de scénarios :
+
+1. Les premières pousses : développer un environnement pionnier.
+2. La forêt renaissante : construire un écosystème forestier.
+3. La prairie vivante : développer des interactions entre plantes et herbivores.
+4. Le retour des grands troupeaux : rétablir les populations de grands mammifères.
+5. La rivière oubliée : restaurer un écosystème aquatique.
+6. La civilisation grandissante : gérer les pressions humaines.
+7. Le monde résilient : développer un territoire autonome et équilibré.
+
+Chaque scénario introduit de nouvelles mécaniques.
+
+## 12.2. Bac à sable
+
+Le mode bac à sable permet de créer librement un environnement.
+
+Paramètres :
+- Taille de la carte.
+- Biome.
+- Climat.
+- Ressources initiales.
+- Présence humaine.
+- Espèces disponibles.
+- Intensité des perturbations.
+- Vitesse du temps.
+
+Ce mode permet également de tester les mécaniques écologiques.
+
+## 12.3. Difficulté
+
+La difficulté peut être modulée selon :
+
+- Ressources disponibles.
+- Pression humaine.
+- Intensité des perturbations.
+- Vitesse de croissance des espèces.
+- Difficulté de régulation.
+- Prévisibilité des événements.
+
+---
+
+# 13. INTERFACE ET ERGONOMIE
+
+## 13.1. Philosophie
+
+L'interface doit reprendre la lisibilité des RTS classiques.
+
+L'écran principal comprend :
+
+**Zone centrale :** la carte du territoire, les espèces, les animations et les interactions.
+
+**Barre supérieure :** ressources, indicateurs écologiques, saison et progression.
+
+**Panneau inférieur :** actions disponibles et catalogue des espèces.
+
+**Panneau latéral :** informations détaillées sur une espèce, un habitat ou une population sélectionnée.
+
+## 13.2. Sélection des espèces
+
+Un clic sur une espèce permet d'afficher :
+
+- Son nom.
+- Sa population.
+- Son état.
+- Ses besoins.
+- Son habitat.
+- Ses interactions.
+- Ses déplacements.
+- Les risques éventuels.
+
+## 13.3. Cartes d'analyse
+
+Plusieurs modes d'affichage doivent être disponibles :
+
+- Carte des habitats.
+- Carte de biodiversité.
+- Carte de fertilité.
+- Carte de disponibilité en eau.
+- Carte de température.
+- Carte des populations.
+- Carte des interactions.
+- Carte des risques.
+- Carte de connectivité écologique.
+
+Ces couches doivent rester facultatives afin de ne pas surcharger l'expérience.
+
+## 13.4. Interface de découverte
+
+Les nouvelles espèces, interactions et capacités doivent être présentées avec des illustrations, de courtes descriptions et des informations pédagogiques.
+
+L'information scientifique doit être accessible sans imposer la lecture de longues fiches.
+
+---
+
+# 14. DIRECTION ARTISTIQUE
+
+## 14.1. Références visuelles
+
+La référence principale est l'esthétique d'Age of Empires I et II.
+
+L'objectif n'est pas de reproduire leurs graphismes, mais de reprendre leurs qualités :
+
+- Lecture immédiate de la carte.
+- Unités facilement identifiables.
+- Décors riches mais non surchargés.
+- Couleurs naturelles.
+- Perspective isométrique.
+- Animations simples et expressives.
+- Interface fonctionnelle.
+- Bonne lisibilité à distance.
+
+Le jeu doit avoir une identité visuelle chaleureuse, naturelle et intemporelle.
+
+## 14.2. Modélisation
+
+Les objets doivent être réalisés en 3D, avec une esthétique stylisée semi-réaliste.
+
+Caractéristiques :
+- Modèles relativement simples.
+- Textures naturelles.
+- Géométrie lisible.
+- Silhouettes distinctes.
+- Palette de couleurs cohérente.
+- Niveau de détail adapté à la distance de caméra.
+
+Les modèles ne doivent pas rechercher le photoréalisme.
+
+## 14.3. Végétation
+
+La végétation constitue une part majeure du décor.
+
+Chaque espèce importante doit disposer d'un modèle reconnaissable.
+
+Les arbres doivent notamment pouvoir être représentés à différents stades :
+- Jeune pousse.
+- Jeune arbre.
+- Arbre adulte.
+- Arbre sénescent.
+
+Les prairies doivent être composées de plusieurs espèces et varier selon les saisons.
+
+Les animations végétales doivent rester discrètes :
+- Mouvement sous le vent.
+- Oscillation des tiges.
+- Mouvement des feuilles.
+- Croissance progressive.
+- Floraison.
+- Changement saisonnier.
+
+## 14.4. Animaux
+
+Les animaux doivent être particulièrement soignés.
+
+Ils doivent posséder :
+- Un modèle 3D identifiable.
+- Des animations de déplacement.
+- Des animations de repos.
+- Des animations alimentaires.
+- Des animations sociales.
+- Des animations de reproduction.
+- Des réactions à l'environnement.
+
+Pour les grands mammifères, prévoir notamment :
+- Marche.
+- Course.
+- Broutage.
+- Boisson.
+- Repos.
+- Déplacement en groupe.
+- Réaction à un danger.
+
+Les animaux doivent se déplacer de manière crédible, sans donner l'impression de simples unités militaires.
+
+## 14.5. Animation et comportement
+
+Les mouvements doivent être fluides et variés.
+
+Éviter les déplacements trop mécaniques et les changements brusques de direction.
+
+Les animaux doivent pouvoir :
+- Se regrouper.
+- Se disperser.
+- Suivre un individu.
+- Éviter des obstacles.
+- Chercher de la nourriture.
+- Se reposer.
+- Changer de direction progressivement.
+
+## 14.6. Effets visuels
+
+Les effets doivent rester subtils :
+
+- Ondulations de l'eau.
+- Vent dans les arbres.
+- Feuilles qui tombent.
+- Pollen en suspension.
+- Insectes en mouvement.
+- Reflets.
+- Pluie.
+- Neige.
+- Brouillard léger.
+- Poussière.
+
+La priorité est de rendre le monde vivant, pas de multiplier les effets spectaculaires.
+
+## 14.7. Palette graphique
+
+Privilégier :
+- Verts naturels.
+- Bruns terreux.
+- Ocres.
+- Bleus doux.
+- Couleurs florales ponctuelles.
+- Lumières chaudes.
+
+Le contraste doit permettre de distinguer les espèces et les habitats.
+
+---
+
+# 15. SON ET AMBIANCE
+
+L'environnement sonore doit renforcer l'impression d'un monde vivant.
+
+Chaque biome possède une ambiance spécifique.
+
+Exemples :
+- Forêt : oiseaux, vent, bruissement des feuilles.
+- Prairie : insectes, oiseaux, herbes.
+- Rivière : eau, grenouilles, oiseaux aquatiques.
+- Montagne : vent, sons animaux plus espacés.
+- Marais : amphibiens, insectes, oiseaux.
+
+Les saisons modifient également les ambiances.
+
+La musique doit être discrète, orchestrale ou acoustique, avec des variations selon l'évolution du territoire.
+
+Les événements importants peuvent déclencher de courtes séquences musicales.
+
+L'interface sonore doit être informative sans devenir intrusive.
+
+---
+
+# 16. SPÉCIFICATION TECHNIQUE : UNITY
+
+## 16.1. Choix du moteur
+
+Unity est le moteur recommandé pour le premier développement.
+
+Il permet :
+- La création d'environnements 3D.
+- La gestion d'une caméra isométrique.
+- L'animation des animaux.
+- La simulation des populations.
+- La création d'interfaces.
+- L'utilisation de systèmes de particules.
+- La gestion de grandes cartes.
+- La production d'une version PC.
+
+URP (Universal Render Pipeline) est recommandé pour le rendu initial, afin de conserver de bonnes performances et une esthétique stylisée.
+
+## 16.2. Architecture générale
+
+Le projet doit être modulaire.
+
+Les principaux systèmes sont :
+
+**WorldManager**
+- Création de la carte.
+- Gestion des cellules.
+- Gestion des biomes.
+- Gestion des saisons.
+
+**EnvironmentSystem**
+- Eau.
+- Sols.
+- Température.
+- Humidité.
+- Fertilité.
+- Météo.
+
+**SpeciesManager**
+- Catalogue des espèces.
+- Introduction des populations.
+- Croissance.
+- Mortalité.
+- Reproduction.
+
+**AnimalAI**
+- Déplacements.
+- Recherche alimentaire.
+- Comportements sociaux.
+- Migration.
+- Évitement.
+
+**VegetationSystem**
+- Croissance.
+- Dispersion.
+- Floraison.
+- Régénération.
+
+**EcologySystem**
+- Prédation.
+- Pollinisation.
+- Compétition.
+- Décomposition.
+- Interactions écologiques.
+
+**PlayerNatureController**
+- Actions du joueur.
+- Gestion des ressources.
+- Capacités débloquées.
+- Influence sur les espèces.
+
+**CivilizationAI**
+- Expansion.
+- Agriculture.
+- Exploitation des ressources.
+- Construction.
+- Adaptation.
+
+**EventSystem**
+- Incendies.
+- Maladies.
+- Sécheresses.
+- Inondations.
+- Tempêtes.
+
+**ProgressionSystem**
+- Connaissances.
+- Déblocages.
+- Objectifs.
+- Scénarios.
+
+**UIManager**
+- Interface.
+- Sélection.
+- Indicateurs.
+- Cartes d'analyse.
+
+## 16.3. Données des espèces
+
+Les espèces doivent être définies dans des fichiers de données indépendants du code.
+
+Utiliser des ScriptableObjects Unity ou des fichiers JSON/YAML selon les besoins.
+
+Chaque espèce possède une définition commune et des paramètres spécifiques.
+
+Cela permettra d'ajouter de nouvelles espèces sans modifier les systèmes fondamentaux.
+
+## 16.4. Simulation hybride
+
+La simulation doit combiner trois niveaux :
+
+**Niveau individuel**
+
+Pour les grands animaux visibles et les organismes importants.
+
+Chaque individu dispose de :
+- Position.
+- État.
+- Besoins.
+- Comportement.
+- Énergie.
+- État de santé.
+
+**Niveau population**
+
+Pour les espèces nombreuses.
+
+La population est représentée par des agrégats numériques associés à des cellules ou habitats.
+
+**Niveau écosystème**
+
+Pour les organismes microscopiques, les sols et les processus collectifs.
+
+Cette approche permet de limiter le coût informatique tout en conservant une représentation visuelle crédible.
+
+## 16.5. Gestion du temps
+
+Le temps de simulation doit être indépendant du framerate.
+
+Les systèmes écologiques peuvent être mis à jour à différentes fréquences.
+
+Exemple :
+- Animation : chaque frame.
+- Déplacements : plusieurs fois par seconde.
+- Interactions animales : périodiquement.
+- Croissance végétale : à intervalles réguliers.
+- Reproduction : à intervalles plus longs.
+- Évolution des sols : à intervalles encore plus longs.
+
+La simulation doit rester cohérente lorsque le joueur met le jeu en pause ou accélère le temps.
+
+## 16.6. Optimisation
+
+Prévoir :
+- LOD pour les modèles 3D.
+- Instancing pour la végétation.
+- Culling des objets hors champ.
+- Agrégation des populations.
+- Mise à jour différenciée des systèmes.
+- Limitation des calculs individuels.
+- Gestion efficace des animations.
+
+Le jeu doit conserver une bonne fluidité avec de nombreux organismes visibles.
+
+---
+
+# 17. SPÉCIFICATION DE L'INTELLIGENCE ARTIFICIELLE ANIMALE
+
+## 17.1. Principe
+
+Les animaux ne doivent pas être de simples objets qui attendent les ordres du joueur.
+
+Ils doivent posséder des comportements autonomes.
+
+Leur comportement dépend :
+- Des besoins.
+- De l'environnement.
+- De la disponibilité des ressources.
+- Des interactions sociales.
+- Des risques.
+- Des saisons.
+
+## 17.2. Comportements de base
+
+Chaque animal peut avoir plusieurs états :
+
+- Idle : repos ou observation.
+- Wander : déplacement exploratoire.
+- SeekFood : recherche de nourriture.
+- Eat : alimentation.
+- Drink : hydratation.
+- Rest : repos.
+- Socialize : interaction sociale.
+- Reproduce : reproduction.
+- Flee : fuite.
+- Follow : suivi d'un groupe.
+- Migrate : migration.
+
+Les transitions sont conditionnées par l'état de l'animal et son environnement.
+
+## 17.3. Comportements collectifs
+
+Les espèces grégaires doivent pouvoir former des groupes.
+
+Exemples :
+- Troupeaux de bisons.
+- Troupeaux de cerfs.
+- Meutes de loups.
+- Volées d'oiseaux.
+- Bancs de poissons.
+
+Prévoir des comportements de cohésion, séparation, alignement, suivi et évitement.
+
+## 17.4. Migration
+
+La migration constitue une mécanique avancée.
+
+Elle doit intégrer :
+- La disponibilité alimentaire.
+- Les ressources en eau.
+- Les conditions climatiques.
+- La saison.
+- La connectivité des habitats.
+- Les obstacles.
+- Les zones de repos.
+
+Le joueur peut progressivement influencer ces mouvements.
+
+---
+
+# 18. SPÉCIFICATION DE LA CIVILISATION IA
+
+La civilisation doit posséder une IA indépendante.
+
+Elle prend des décisions en fonction de ses besoins et des ressources disponibles.
+
+Son fonctionnement peut reposer sur plusieurs priorités :
+
+1. Nourrir la population.
+2. Assurer l'accès à l'eau.
+3. Construire des habitations.
+4. Développer les infrastructures.
+5. Exploiter les ressources.
+6. Améliorer sa production.
+7. S'adapter aux contraintes environnementales.
+
+La civilisation peut apprendre de ses expériences.
+
+Exemple : des inondations répétées peuvent favoriser des aménagements hydrauliques. Une baisse de fertilité peut encourager une diversification agricole.
+
+Les décisions humaines doivent être compréhensibles pour le joueur et produire des conséquences visibles.
+
+---
+
+# 19. MÉTHODE DE DÉVELOPPEMENT ET PRIORISATION
+
+Il est essentiel de ne pas chercher à développer immédiatement toutes les fonctionnalités.
+
+Le jeu doit être construit progressivement, en validant d'abord les mécaniques fondamentales.
+
+## Phase 1 — Prototype jouable
+
+Objectif : vérifier que le gameplay central fonctionne.
+
+Fonctionnalités :
+- Carte isométrique.
+- Grille de cellules.
+- Sols et humidité.
+- Quelques espèces végétales.
+- Croissance et disparition.
+- Quelques espèces animales.
+- Déplacements autonomes.
+- Ressources du joueur.
+- Actions de plantation et d'introduction.
+
+Livrable : une petite carte sur laquelle le joueur peut développer un premier écosystème.
+
+## Phase 2 — Simulation écologique
+
+Ajouter :
+- Reproduction.
+- Mortalité.
+- Besoins alimentaires.
+- Pollinisation.
+- Prédation.
+- Compétition.
+- Interactions entre espèces.
+- Premiers déséquilibres.
+
+Livrable : un écosystème capable d'évoluer de manière autonome.
+
+## Phase 3 — Progression du joueur
+
+Ajouter :
+- Connaissances écologiques.
+- Déblocages.
+- Arbre de progression.
+- Contrôle progressif des espèces.
+- Influence sur les populations.
+- Premières migrations.
+
+Livrable : un véritable jeu de stratégie avec une progression.
+
+## Phase 4 — Civilisation
+
+Ajouter :
+- Village.
+- Population humaine.
+- Champs.
+- Routes.
+- Exploitation des ressources.
+- Expansion.
+- Pression sur les habitats.
+- Adaptation humaine.
+
+Livrable : une interaction stratégique entre Nature et civilisation.
+
+## Phase 5 — Perturbations et résilience
+
+Ajouter :
+- Incendies.
+- Maladies.
+- Sécheresses.
+- Inondations.
+- Événements saisonniers.
+- Régénération.
+- Résilience écologique.
+
+Livrable : un monde vivant soumis à des contraintes dynamiques.
+
+## Phase 6 — Direction artistique finale
+
+Améliorer :
+- Modèles 3D.
+- Textures.
+- Animations.
+- Végétation.
+- Eau.
+- Lumières.
+- Effets climatiques.
+- Sons.
+- Interface.
+
+Livrable : une version visuellement aboutie.
+
+## Phase 7 — Campagne et contenu
+
+Ajouter :
+- Biomes supplémentaires.
+- Espèces.
+- Scénarios.
+- Objectifs.
+- Tutoriel.
+- Équilibrage.
+- Sauvegarde et chargement.
+- Optimisation.
+
+Livrable : une première version complète du jeu.
+
+---
+
+# 20. PREMIER PROTOTYPE : PÉRIMÈTRE FONCTIONNEL
+
+Le premier prototype doit rester volontairement limité.
+
+Il doit permettre de tester la boucle de gameplay fondamentale avant d'investir dans la production de nombreux assets.
+
+## 20.1. Carte
+
+Une carte de taille modeste comprenant :
+- Une prairie.
+- Une forêt.
+- Une rivière.
+- Une mare.
+- Quelques zones de transition.
+
+## 20.2. Espèces
+
+Un premier catalogue d'environ 15 espèces :
+
+**Végétaux**
+1. Graminées.
+2. Trèfle.
+3. Fleurs sauvages.
+4. Ronce.
+5. Bouleau.
+6. Chêne.
+
+**Animaux**
+7. Abeille.
+8. Papillon.
+9. Lapin.
+10. Souris.
+11. Cerf.
+12. Renard.
+13. Oiseau insectivore.
+14. Grenouille.
+
+**Organismes du sol**
+15. Champignons décomposeurs.
+
+Ces espèces permettent déjà de tester différentes interactions écologiques.
+
+## 20.3. Mécaniques
+
+Le prototype doit permettre :
+
+- De planter des végétaux.
+- De favoriser leur croissance.
+- De créer une mare.
+- D'introduire des animaux.
+- D'observer leurs déplacements.
+- De gérer les populations.
+- De simuler la reproduction.
+- De simuler la prédation.
+- D'observer les conséquences d'un déséquilibre.
+- De découvrir de nouvelles capacités.
+
+La civilisation humaine peut être absente de cette première version.
+
+Il est préférable de valider d'abord le plaisir de construire et d'observer un écosystème.
+
+## 20.4. Critères de validation
+
+Le prototype est considéré comme satisfaisant lorsque :
+
+- Le joueur comprend rapidement comment agir.
+- Les espèces se développent sans intervention permanente.
+- Les interactions produisent des conséquences visibles.
+- Les déséquilibres peuvent être anticipés et corrigés.
+- La progression apporte de nouvelles possibilités.
+- Le joueur a envie de continuer à développer son territoire.
+
+---
+
+# 21. PRINCIPES DE QUALITÉ ET POINTS DE VIGILANCE
+
+Plusieurs risques doivent être anticipés.
+
+**Risque 1 : une simulation trop complexe.**
+
+La solution consiste à privilégier des modèles simplifiés, des règles compréhensibles et des conséquences visibles.
+
+**Risque 2 : un gameplay trop passif.**
+
+Le joueur doit toujours disposer de décisions intéressantes : anticiper, développer, diversifier, réguler, explorer et expérimenter.
+
+**Risque 3 : une interface trop technique.**
+
+Les informations écologiques doivent être accessibles progressivement. Le joueur doit pouvoir jouer sans connaître le vocabulaire scientifique.
+
+**Risque 4 : une nature trop contrôlable.**
+
+Les espèces doivent conserver une autonomie. Le joueur influence le vivant sans pouvoir ignorer ses contraintes.
+
+**Risque 5 : une civilisation réduite à un ennemi.**
+
+L'interaction doit être suffisamment riche pour permettre des trajectoires de coopération.
+
+**Risque 6 : une esthétique trop réaliste.**
+
+La lisibilité et l'identité visuelle doivent rester proches des RTS classiques. Les animaux et les végétaux doivent être immédiatement reconnaissables.
+
+**Risque 7 : trop de contenu avant d'avoir validé le gameplay.**
+
+La priorité est de construire un petit monde vivant et amusant, puis d'étendre progressivement les espèces, les biomes et les mécaniques.
+
+---
+
+# 22. PHILOSOPHIE FINALE DU JEU
+
+NATURA doit proposer une expérience différente des jeux de stratégie traditionnels.
+
+Le joueur ne cherche pas à posséder le territoire, à éliminer des adversaires ou à accumuler une puissance militaire.
+
+Il cherche à comprendre un environnement, à construire des interactions favorables et à développer un monde capable de fonctionner de manière autonome.
+
+Le plaisir du jeu repose sur plusieurs expériences :
+
+- Voir une prairie se transformer progressivement.
+- Observer le retour des pollinisateurs.
+- Découvrir qu'une espèce peut en favoriser plusieurs autres.
+- Voir un troupeau traverser le territoire.
+- Restaurer une forêt.
+- Prévenir une catastrophe écologique.
+- Observer une civilisation adapter ses pratiques.
+- Découvrir de nouvelles interactions.
+- Construire un écosystème résilient.
+
+La progression ultime du joueur n'est donc pas le contrôle absolu, mais la capacité à intervenir de moins en moins parce que le système fonctionne de mieux en mieux.
+
+**La véritable victoire est un monde vivant qui n'a presque plus besoin de vous.**
+
+---
+
+# ANNEXE A — PRINCIPES DE CONCEPTION À NE PAS PERDRE
+
+Les décisions suivantes doivent guider tous les développements futurs.
+
+1. Le jeu reste avant tout un jeu de stratégie et de gestion, pas un simulateur scientifique.
+2. La biodiversité et les interactions écologiques constituent le cœur du gameplay.
+3. Le contrôle des espèces se développe progressivement.
+4. Les animaux possèdent des comportements autonomes.
+5. Les grands mouvements collectifs, notamment les migrations, constituent des mécaniques majeures.
+6. La civilisation est autonome et peut devenir un partenaire de la nature.
+7. Les perturbations sont des événements stratégiques, pas uniquement des punitions.
+8. La résilience est une condition centrale de réussite.
+9. L'esthétique privilégie la lisibilité et la simplicité d'Age of Empires I et II.
+10. La qualité des mouvements et des animations est essentielle à l'immersion.
+11. La complexité écologique doit rester compréhensible et progressive.
+12. Le gameplay doit toujours primer sur la sophistication technique.
+
+# ANNEXE B — PRINCIPES TECHNIQUES À PRÉSERVER
+
+- Séparer les données biologiques du code.
+- Concevoir les espèces de manière modulaire.
+- Utiliser une simulation hybride individu/population/écosystème.
+- Séparer les fréquences de mise à jour des systèmes.
+- Prévoir l'extension du catalogue sans réécriture de l'architecture.
+- Préserver une distinction entre simulation et représentation graphique.
+- Ne jamais faire dépendre la simulation du framerate.
+- Concevoir les comportements animaux de manière autonome.
+- Prévoir des outils de débogage et de visualisation des interactions.
+- Valider les performances avant d'augmenter la taille des cartes et le nombre d'organismes.
+
+# ANNEXE C — VISION À LONG TERME
+
+À terme, NATURA pourrait évoluer vers un jeu particulièrement riche comprenant :
+
+- Plusieurs continents et climats.
+- Des centaines d'espèces.
+- Des migrations interrégionales.
+- Des cycles écologiques complexes.
+- Des interactions entre écosystèmes.
+- Des civilisations aux trajectoires variées.
+- Des transformations climatiques.
+- Des scénarios historiques ou prospectifs.
+- Un mode bac à sable avancé.
+- Des outils de création de cartes et de scénarios.
+- Éventuellement, un mode multijoueur coopératif dans lequel plusieurs joueurs influencent différentes composantes du vivant.
+
+Ces perspectives ne constituent pas des exigences pour la première version. Elles définissent les possibilités d'évolution du projet.
+
+---
+
+**NATURA — Faire vivre un monde plutôt que le conquérir.**
